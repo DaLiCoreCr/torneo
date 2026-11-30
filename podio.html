@@ -115,7 +115,7 @@ function render() {
   const catName = UI.catName(S, cat);
   const head = `<div class="pres-h"><h1>Podio<br><b>${esc(catName)}</b></h1>
     <div class="row">${S.config.categories.length > 1 ? `<div class="pills" style="margin:0">${S.config.categories.map(c => `<button class="pill ${c.id === cat ? 'on' : ''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>` : ''}
-      ${demo ? `<a class="btn sm ghost" href="podio.html?cat=${esc(cat)}">Ver podio real</a>` : `<a class="btn sm ghost" href="podio.html?demo=1&cat=${esc(cat)}">Ver muestra</a>`}<a class="btn sm ghost" href="llaves.html">← Llaves</a><button class="btn sm ghost" id="fs">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button></div></div>`;
+      ${demo ? `<a class="btn sm ghost" href="podio.html?cat=${esc(cat)}">Ver podio real</a>` : `<a class="btn sm ghost" href="podio.html?demo=1&cat=${esc(cat)}">Ver muestra</a>`}<a class="btn sm ghost" href="llaves.html">← Semifinales</a><button class="btn sm ghost" id="fs">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button></div></div>`;
   const banner = demo ? '<div class="chip soft" style="display:inline-block;margin-top:10px;font-size:14px;padding:6px 12px">MUESTRA · datos de ejemplo (equipos de la categoría)</div>' : '';
   if (!p.champ) {
     app.innerHTML = head + `<div class="empty" style="margin-top:20px">${p.has ? 'La final aún no termina.' : 'Todavía no hay final.'} El podio estará disponible cuando se juegue la final${p.note ? ' (' + esc(p.note.toLowerCase()) + ')' : ''}.</div>`;

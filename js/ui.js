@@ -40,7 +40,7 @@
     document.head.insertAdjacentHTML('beforeend', '<link rel="icon" href="assets/logo.jpg">');
     parallax();
     const S = T.state();
-    const links = [['index.html', 'live', 'En vivo'], ['hoopzlive.html', 'hl', '<span style="color:#ff3b30">●</span> Live'],['equipos.html', 'eq', 'Equipos'], ['resultados.html', 'res', 'Resultados'], ['posiciones.html', 'pos', 'Tabla'], ['llaves.html', 'llaves', 'Llaves'], ['estadisticas.html', 'est', 'Stats'], ['salon.html', 'salon', 'Salón'], ['reglamento.html', 'reg', 'Reglamento']]
+    const links = [['index.html', 'live', 'En vivo'], ['hoopzlive.html', 'hl', '<span style="color:#ff3b30">●</span> Live'],['equipos.html', 'eq', 'Equipos'], ['resultados.html', 'res', 'Resultados'], ['posiciones.html', 'pos', 'Tabla'], ['llaves.html', 'llaves', 'Semifinales'], ['estadisticas.html', 'est', 'Stats'], ['salon.html', 'salon', 'Salón'], ['reglamento.html', 'reg', 'Reglamento']]
       .map(([h, k, l]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${l}</a>`).join('');
     document.body.insertAdjacentHTML('afterbegin',
       `<div class="ticker" id="ticker"></div>
@@ -54,7 +54,7 @@
     document.body.insertAdjacentHTML('beforeend',
       `<footer class="foot"><div class="wrap">
          <span>${esc(S.config.name)} · Hoopz Academia de Baloncesto · <a href="tv.html">Marcador TV</a> · <a href="hoopzlive.html">Hoopz Live</a> · <a href="reglamento.html">Reglamento</a> ·<a href="salon.html?tv=1">Salón de la fama TV</a> · <a href="#" id="install" hidden>📲 Instalar app</a></span>
-         <span class="staff">Staff: <a href="mesa.html">Mesa de anotación</a> · <a href="captura.html">Captura final</a> · <a href="sorteo.html">Sorteo</a> · <a href="presentacion.html">Presentación</a> · <a href="presentacion-llaves.html">Presentación de llaves</a> · <a href="podio.html">Podio</a> · <a href="admin.html">Administración</a></span>
+         <span class="staff">Staff: <a href="mesa.html">Mesa de anotación</a> · <a href="captura.html">Captura final</a> · <a href="sorteo.html">Sorteo</a> · <a href="presentacion.html">Presentación</a> · <a href="presentacion-llaves.html">Presentación de semifinales</a> · <a href="podio.html">Podio</a> · <a href="admin.html">Administración</a></span>
        </div></footer>`);
     if (T.offline) document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="wrap"><div class="empty" style="margin-top:16px;border-color:var(--live);color:var(--live)">No se pudo conectar con la base de datos. Revisa tu conexión y recarga la página.</div></div>');
     renderTicker();
@@ -429,7 +429,7 @@
     return `${champ}<div class="bracket ${semis.length ? '' : 'one'}">
       ${semis.length ? `<div class="bk-col"><h3 class="bk-h">Semifinales</h3>${semis.join('')}</div>` : ''}
       <div class="bk-col"><h3 class="bk-h">Final</h3>${finalCard}${thirdCard ? `<h3 class="bk-h" style="margin-top:8px">Tercer lugar</h3>${thirdCard}` : ''}</div></div>
-      ${!hasSF && !fin ? `<p class="note">${hasPoints ? 'Las llaves se definen al terminar la fase regular, con los mejores de la tabla de posiciones. Lo que ves arriba es provisional según la tabla actual.' : 'Las llaves se definen con la tabla de posiciones; aparecerán cuando se jueguen los partidos de la fase regular.'}</p>` : ''}`;
+      ${!hasSF && !fin ? `<p class="note">${hasPoints ? 'Las semifinales se definen al terminar la fase regular, con los mejores de la tabla de posiciones. Lo que ves arriba es provisional según la tabla actual.' : 'Las semifinales se definen con la tabla de posiciones; aparecerán cuando se jueguen los partidos de la fase regular.'}</p>` : ''}`;
   }
 
   /* Pantallas de presentación en TV: si el contenido no cabe en la altura, se reduce el zoom para que se vea todo sin desplazarse */

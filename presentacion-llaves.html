@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presentación de llaves · Torneo interno Hoopz</title>
+<title>Presentación de semifinales · Torneo interno Hoopz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,13 +103,13 @@ function slots(S, p, upto) {
 function render() {
   const S = T.state(), p = plan(S);
   const catName = UI.catName(S, cat);
-  const head = `<div class="pres-h"><h1>Llaves del torneo<br><b>${esc(catName)}</b></h1>
+  const head = `<div class="pres-h"><h1>Semifinales y final<br><b>${esc(catName)}</b></h1>
     <div class="row">${S.config.categories.length > 1 ? `<div class="pills" style="margin:0">${S.config.categories.map(c => `<button class="pill ${c.id === cat ? 'on' : ''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>` : ''}
-      <a class="btn sm ghost" href="llaves.html">← Llaves</a><button class="btn sm ghost" id="fs">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button></div></div>`;
-  if (!p.ok) { app.innerHTML = head + `<div class="empty" style="margin-top:20px">Se necesitan al menos ${p.n} equipos en esta categoría para armar llaves.</div>`; return; }
-  if (!p.played) { app.innerHTML = head + `<div class="empty" style="margin-top:20px">Todavía no hay puntos: las llaves se arman con la tabla de posiciones y se podrán presentar cuando se jueguen los partidos de la fase regular.</div>`; return; }
+      <a class="btn sm ghost" href="llaves.html">← Semifinales</a><button class="btn sm ghost" id="fs">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button></div></div>`;
+  if (!p.ok) { app.innerHTML = head + `<div class="empty" style="margin-top:20px">Se necesitan al menos ${p.n} equipos en esta categoría para armar las semifinales.</div>`; return; }
+  if (!p.played) { app.innerHTML = head + `<div class="empty" style="margin-top:20px">Todavía no hay puntos: las semifinales se arman con la tabla de posiciones y se podrán presentar cuando se jueguen los partidos de la fase regular.</div>`; return; }
   app.innerHTML = head + `<div class="kl-start"><button class="btn gold" id="go">${shown === cat ? '↺ Repetir presentación' : '▶ Iniciar presentación'}</button></div>
-    <p class="note">Las llaves se arman con la tabla de posiciones: ${p.n === 4 ? '1.º vs 4.º y 2.º vs 3.º' : '1.º vs 2.º'}. Esta pantalla solo las presenta con suspenso, sin sorteo y sin escribir nada.</p>
+    <p class="note">Las semifinales se arman con la tabla de posiciones: ${p.n === 4 ? '1.º vs 4.º y 2.º vs 3.º' : '1.º vs 2.º'}. Esta pantalla solo las presenta con suspenso, sin sorteo y sin escribir nada.</p>
     <div id="stage">${shown === cat ? UI.bracketView(S, cat) : slots(S, p, 99)}</div>`;
   UI.fitTV();
 }
