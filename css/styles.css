@@ -47,6 +47,10 @@ nav a { padding: 8px 8px; font-size: 13px; letter-spacing: .03em; }
 @media (min-width: 721px) and (max-width: 900px) {
   nav { flex-wrap: wrap; }
 }
+/* En celular el menú se desliza: un degradado a la derecha avisa que hay más enlaces */
+@media (max-width: 720px) {
+  nav { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 18px; }
+}
 
 /* Fondo con canasta (parallax suave) y hero compacto */
 .bg-fx { position: fixed; left: 0; right: 0; top: -12vh; bottom: -12vh; z-index: -1; background: #000 url('../assets/bg-hoop.jpg') 32% 50% / cover no-repeat; will-change: transform; }
