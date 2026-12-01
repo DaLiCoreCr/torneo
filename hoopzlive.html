@@ -113,10 +113,10 @@
 </div>
 <div class="hint">Gira el celular para ver la transmisión más grande</div>
 
-<script src="js/firebase-config.js?v=71"></script>
-<script src="js/core.js?v=71"></script>
-<script src="js/seed.js?v=71"></script>
-<script src="js/ui.js?v=71"></script>
+<script src="js/firebase-config.js?v=72"></script>
+<script src="js/core.js?v=72"></script>
+<script src="js/seed.js?v=72"></script>
+<script src="js/ui.js?v=72"></script>
 <script>
 /* Hoopz Live: video de YouTube a pantalla completa con el marcador, el reloj y el último anotador encima.
    Los datos salen del partido en vivo (el mismo que usa el Modo TV), con un retraso configurable para coincidir con el video. */
@@ -214,7 +214,7 @@ function model(g) {
   const wait = g.status === 'scheduled';
   const side = s => {
     const t = s === 'h' ? h : a;
-    return { name: dn(t.name), color: (g.kit && g.kit[s]) || t.color || '#c9a84c', logo: t.logo || '', ini: UI.initials(t.name || '?'), score: g.score[s],
+    return { name: dn(t.name), color: (g.kit && g.kit[s]) || t.color || '#c9a84c', logo: UI.logoOf(t) || '', ini: UI.initials(t.name || '?'), score: g.score[s],
       coach: wait ? T.coachList(t).join(', ') : '', // plantilla solo mientras se espera (no se repite en cada estado del partido)
       players: wait ? (t.players || []).slice().sort((x, y) => String(x.name).localeCompare(String(y.name), 'es')).map(p => ({ name: p.name, cap: !!p.captain })) : [] };
   };

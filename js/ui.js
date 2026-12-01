@@ -9,8 +9,16 @@
   const fmtTime = iso => !iso ? '' : new Date(iso).toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit' });
   const catName = (S, id) => (S.config.categories.find(c => c.id === id) || { name: id }).name;
   const team = (S, id) => S.teams.find(t => t.id === id) || { id, name: '—', players: [], color: '#555' };
-  const badge = t => t.logo
-    ? `<span class="badge has-img" style="--c:${esc(t.color || '#c9a84c')}"><img src="${esc(t.logo)}" alt=""></span>`
+  /* Logo del equipo: el que se subió en el admin; si no hay, el de assets/equipos según el nombre (Team Mickey → mickey.png) */
+  const TEAM_LOGOS = ['mickey', 'olaf', 'woody', 'nemo', 'rayo', 'buzz', 'mike', 'simba', 'stitch', 'donald'];
+  const logoOf = t => {
+    if (!t) return '';
+    if (t.logo) return t.logo;
+    const k = String(t.name || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^team\s+/, '').trim();
+    return TEAM_LOGOS.includes(k) ? 'assets/equipos/' + k + '.png' : '';
+  };
+  const badge = t => logoOf(t)
+    ? `<span class="badge has-img" style="--c:${esc(t.color || '#c9a84c')}"><img src="${esc(logoOf(t))}" alt=""></span>`
     : `<span class="badge" style="--c:${esc(t.color || '#c9a84c')}">${esc(initials(t.name))}</span>`;
   const capMark = p => (p && p.captain ? '<span class="cap" title="Capitán">C</span>' : '');
   const byDate = (a, b) => (!a.date && !b.date ? (a.order || 0) - (b.order || 0) : !a.date ? 1 : !b.date ? -1 : a.date.localeCompare(b.date));
@@ -301,7 +309,7 @@
       x.save();
       x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.closePath();
       x.fillStyle = '#000'; x.fill(); x.lineWidth = 8; x.strokeStyle = t.color || '#c9a84c'; x.stroke();
-      const img = t.logo ? await loadImg(t.logo) : null;
+      const img = logoOf(t) ? await loadImg(logoOf(t)) : null;
       if (img) {
         x.clip();
         const k = Math.min(2 * r * 0.92 / img.width, 2 * r * 0.92 / img.height);
@@ -447,5 +455,5 @@
   }
   addEventListener('resize', () => { if (document.body.classList.contains('tv')) fitTV(); });
 
-  w.UI = { fitTV, initials, fmtDate, fmtTime, catName, team, badge, capMark, byDate, clockText, layout, tick, autoRefresh, getCat, catPicker, gameCard, bracketView, standingsTable, toast, gate, scoreFx, shareResult, reminders };
+  w.UI = { logoOf, fitTV, initials, fmtDate, fmtTime, catName, team, badge, capMark, byDate, clockText, layout, tick, autoRefresh, getCat, catPicker, gameCard, bracketView, standingsTable, toast, gate, scoreFx, shareResult, reminders };
 })(window);

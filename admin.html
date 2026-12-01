@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=71">
+<link rel="stylesheet" href="css/styles.css?v=72">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,10 +18,10 @@
 </head>
 <body>
 <main><div class="wrap page"><div id="app"></div></div></main>
-<script src="js/firebase-config.js?v=71"></script>
-<script src="js/core.js?v=71"></script>
-<script src="js/seed.js?v=71"></script>
-<script src="js/ui.js?v=71"></script>
+<script src="js/firebase-config.js?v=72"></script>
+<script src="js/core.js?v=72"></script>
+<script src="js/seed.js?v=72"></script>
+<script src="js/ui.js?v=72"></script>
 <script>
 T.load().then(() => {
 UI.layout('');
@@ -61,7 +61,7 @@ function teamsView(S) {
       ${open ? `<div class="team-b">
         <div class="frm">${field('Nombre', `<input class="inp" data-f="name" data-id="${esc(t.id)}" value="${esc(t.name)}">`)}
           ${field('Color', `<input class="inp" type="color" data-f="color" data-id="${esc(t.id)}" value="${esc(t.color || '#c9a84c')}" style="height:42px;padding:4px">`)}
-          ${field('Logo', `<div class="row">${t.logo ? UI.badge(t) : ''}<label class="btn sm ghost" style="cursor:pointer">${t.logo ? 'Cambiar' : 'Subir'}<input type="file" accept="image/*" data-logo="${esc(t.id)}" hidden></label>${t.logo ? `<button class="btn sm danger" data-act="dellogo" data-id="${esc(t.id)}">Quitar</button>` : ''}</div>`)}
+          ${field('Logo', `<div class="row">${UI.logoOf(t) ? UI.badge(t) : ''}<label class="btn sm ghost" style="cursor:pointer">${UI.logoOf(t) ? 'Cambiar' : 'Subir'}<input type="file" accept="image/*" data-logo="${esc(t.id)}" hidden></label>${t.logo ? `<button class="btn sm danger" data-act="dellogo" data-id="${esc(t.id)}">Quitar</button>` : ''}</div>`)}
           <button class="btn danger" data-act="delteam" data-id="${esc(t.id)}">Eliminar equipo</button></div>
         <div style="margin:18px 0 22px;padding:14px;border:1px solid var(--line);border-radius:var(--r)"><label class="lbl">Coaches (${T.coachList(t).length})</label>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px">${T.coachList(t).map((c, i) => `<span class="chip soft" style="display:inline-flex;gap:10px;align-items:center;font-size:15px;padding:6px 10px">${esc(c)} <a href="#" data-act="editcoach" data-id="${esc(t.id)}" data-i="${i}" title="Corregir nombre" style="color:inherit">✎</a> <a href="#" data-act="delcoach" data-id="${esc(t.id)}" data-i="${i}" title="Quitar" style="color:inherit">✕</a></span>`).join('') || '<span class="muted" style="font-size:14px">Sin coaches todavía. Agrégalos aquí o con el botón "→ Coach" de un jugador.</span>'}</div>
