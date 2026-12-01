@@ -56,6 +56,8 @@
   .r1 { grid-column: 2; display: flex; align-items: center; gap: .6em; padding: .3em .75em; min-width: 0; font-weight: 700; font-size: 1em; letter-spacing: .03em; text-transform: uppercase; }
   .tm { flex: 1; display: flex; align-items: center; gap: .5em; min-width: 0; }
   .tm .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tl { width: 1.55em; height: 1.55em; border-radius: 50%; flex: none; object-fit: cover; margin: -.15em 0; }
+  .tl[hidden] { display: none; }
   .k { width: .55em; height: .55em; border-radius: 50%; border: .13em solid #fff; flex: none; }
   .sc { font-family: 'Bebas Neue', Inter, sans-serif; font-weight: 400; font-size: 1.5em; line-height: 1; font-variant-numeric: tabular-nums; min-width: 1.1em; text-align: right; }
   .sep { color: #5d5d5d; font-weight: 400; }
@@ -103,9 +105,9 @@
   <div class="bar" id="bar" hidden>
     <div class="lo"><span>HOOPZ</span></div>
     <div class="r1">
-      <div class="tm"><span class="k" id="kH"></span><span class="nm" id="nmH"></span><span class="sc" id="scH">0</span></div>
+      <div class="tm"><span class="k" id="kH"></span><img class="tl" id="lgH" alt="" hidden><span class="nm" id="nmH"></span><span class="sc" id="scH">0</span></div>
       <span class="sep">|</span>
-      <div class="tm"><span class="k" id="kA"></span><span class="nm" id="nmA"></span><span class="sc" id="scA">0</span></div>
+      <div class="tm"><span class="k" id="kA"></span><img class="tl" id="lgA" alt="" hidden><span class="nm" id="nmA"></span><span class="sc" id="scA">0</span></div>
     </div>
     <div class="pill" id="pill">Q1 10:00</div>
     <div class="r2" id="r2"><span id="r2L"></span><span id="r2R"></span></div>
@@ -113,10 +115,10 @@
 </div>
 <div class="hint">Gira el celular para ver la transmisión más grande</div>
 
-<script src="js/firebase-config.js?v=72"></script>
-<script src="js/core.js?v=72"></script>
-<script src="js/seed.js?v=72"></script>
-<script src="js/ui.js?v=72"></script>
+<script src="js/firebase-config.js?v=73"></script>
+<script src="js/core.js?v=73"></script>
+<script src="js/seed.js?v=73"></script>
+<script src="js/ui.js?v=73"></script>
 <script>
 /* Hoopz Live: video de YouTube a pantalla completa con el marcador, el reloj y el último anotador encima.
    Los datos salen del partido en vivo (el mismo que usa el Modo TV), con un retraso configurable para coincidir con el video. */
@@ -341,7 +343,7 @@ function render() {
   const key = [m.h.name, m.h.color, m.a.name, m.a.color].join('|');
   if (key !== shownKey) {
     shownKey = key;
-    for (const [s, id] of [['h', 'H'], ['a', 'A']]) { $('nm' + id).textContent = m[s].name; $('k' + id).style.background = m[s].color; }
+    for (const [s, id] of [['h', 'H'], ['a', 'A']]) { $('nm' + id).textContent = m[s].name; $('k' + id).style.background = m[s].color; const lg = $('lg' + id); if (m[s].logo) { if (lg.getAttribute('src') !== m[s].logo) lg.src = m[s].logo; lg.hidden = false; } else lg.hidden = true; }
   }
   set($('scH'), String(m.h.score)); set($('scA'), String(m.a.score));
   const rem = m.run ? Math.max(0, m.rem - (target - m.st)) : m.rem;
