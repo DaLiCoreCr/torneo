@@ -28,6 +28,7 @@ UI.layout('');
 const { esc } = T;
 const app = document.getElementById('app');
 let tab = 'teams', cat = UI.getCat(false), openTeam = null, editPl = null;
+let showFinal = true; try { showFinal = localStorage.getItem('torneo.showFinal') !== '0'; } catch (er) { /* ignore */ }
 
 const TABS = [['teams', 'Equipos'], ['pool', 'Jugadores y sorteo'], ['games', 'Partidos'], ['draw', 'Sorteo de partidos'], ['podio', 'Podio'], ['awards', 'Premiación'], ['rules', 'Reglas'], ['stream', 'Transmisión'], ['monitor', 'Monitoreo'], ['data', 'Datos']];
 const field = (label, html) => `<div><label class="lbl">${label}</label>${html}</div>`;
@@ -156,7 +157,9 @@ function readLogo(file) {
 function gamesView(S) {
   const teams = S.teams.filter(t => t.cat === cat);
   const opts = teams.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
-  const games = S.games.filter(g => g.cat === cat).sort(UI.byDate);
+  const allGames = S.games.filter(g => g.cat === cat).sort(UI.byDate);
+  const nFinal = allGames.filter(g => g.status === 'final').length;
+  const games = showFinal ? allGames : allGames.filter(g => g.status !== 'final');
   return `${catBar(S)}
     <div class="card" style="margin:12px 0"><div class="frm">
       ${field('Local', `<select class="inp" id="ng-h">${opts}</select>`)}
@@ -165,6 +168,7 @@ function gamesView(S) {
       ${field('Modo de captura', `<select class="inp" id="ng-m">${T.MODES.map((m, i) => `<option value="${i}" ${i === 1 ? 'selected' : ''}>${m}</option>`).join('')}</select>`)}
       <button class="btn gold" data-act="addgame">Programar</button></div>
       <p class="note">Básico: puntos, faltas, tiempos muertos (las colectivas se cuentan solas). Intermedio: + rebotes, asistencias, robos, pérdidas, tapones y tiros fallados. Completo: + faltas recibidas.</p></div>
+    <label class="row" style="align-items:center;gap:8px;margin:0 0 10px;cursor:pointer"><input type="checkbox" data-act="togglefinal" ${showFinal ? 'checked' : ''}> <span>Mostrar partidos finalizados <span class="muted">(${nFinal})</span></span></label>
     <div class="gm-list">${games.map(g => `<div class="gm"><div><b>${esc(UI.team(S, g.home).name)}</b> vs <b>${esc(UI.team(S, g.away).name)}</b>
       <div class="muted" style="font-size:13px">${g.stage ? T.stageName(g) + ' · ' : ''}${g.status === 'final' ? 'Final ' + g.score.h + '–' + g.score.a : g.status === 'live' ? 'En vivo' : g.date ? 'Programado' : 'Sin fecha'}</div>
         <div class="row" style="margin-top:6px"><span class="muted" style="font-size:13px">Fecha:</span><input class="inp" type="datetime-local" data-gdate="${esc(g.id)}" value="${esc(g.date || '')}" title="Fecha y hora" style="max-width:230px"><span class="muted" style="font-size:13px" title="Qué tanto detalle se anota en la mesa">Captura:</span><select class="inp" data-gmode="${esc(g.id)}" title="Modo de captura" style="max-width:150px">${T.MODES.map((m, i) => `<option value="${i}" ${i === g.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></div></div>
@@ -364,6 +368,7 @@ app.addEventListener('click', e => {
   switch (b.dataset.act) {
     case 'tab': tab = id; render(); break;
     case 'cat': cat = id; try { localStorage.setItem('torneo.cat', id); } catch (er) { /* ignore */ } render(); break;
+    case 'togglefinal': showFinal = b.checked; try { localStorage.setItem('torneo.showFinal', showFinal ? '1' : '0'); } catch (er) { /* ignore */ } render(); break;
     case 'toggle': openTeam = openTeam === id ? null : id; render(); break;
     case 'addteam': {
       const name = val('nt-name');
