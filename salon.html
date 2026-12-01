@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=70">
+<link rel="stylesheet" href="css/styles.css?v=71">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -92,10 +92,10 @@
 </head>
 <body>
 <main><div class="wrap pres" id="wrap"><div id="app"></div></div></main>
-<script src="js/firebase-config.js?v=70"></script>
-<script src="js/core.js?v=70"></script>
-<script src="js/seed.js?v=70"></script>
-<script src="js/ui.js?v=70"></script>
+<script src="js/firebase-config.js?v=71"></script>
+<script src="js/core.js?v=71"></script>
+<script src="js/seed.js?v=71"></script>
+<script src="js/ui.js?v=71"></script>
 <script>
 /* Salón de la fama: lo mejor de cada categoría (solo cosas positivas). Todo se calcula con los partidos finalizados; no escribe nada.
    ?tv=1 → vista de pantalla grande con rotación automática · ?demo=1 → muestra con datos de ejemplo (en memoria) */
@@ -171,7 +171,15 @@ function compute(S, c) {
     if (streak.length) teams.push({ t: 'Racha ganadora', s: 'Más victorias seguidas', unit: 'victorias', list: rankOf(streak, 'v').slice(0, 3), sub: x => `${x.best} seguidas en ${x.gp} PJ` });
   }
   const fin = finals.find(g => g.stage === 'final' && T.gameWinner(g));
-  const champ = fin ? { c: T.gameWinner(fin), r: T.gameLoser(fin) } : null;
+  const champ = fin ? { c: T.gameWinner(fin), r: T.gameLoser(fin), b: null } : null;
+  if (champ) { // tercer lugar: ganador del partido por el 3.er lugar; si no hay ese partido, el mejor de la tabla entre los dos que no pasaron a la final
+    const all = S.games.filter(g => g.cat === c), third = all.find(g => g.stage === 'third'), sf = all.filter(g => g.stage === 'sf');
+    if (third) { if (third.status === 'final' && T.gameWinner(third)) champ.b = T.gameWinner(third); }
+    else if (sf.length === 2 && sf.every(g => g.status === 'final' && T.gameWinner(g))) {
+      const order = T.standings(S, c).map(r => r.team.id);
+      champ.b = sf.map(g => T.gameLoser(g)).sort((a, b) => order.indexOf(a) - order.indexOf(b))[0];
+    }
+  }
   return { finals: finals.length, players: rows.length, leaders, recs, teams, bigWin, champ };
 }
 
@@ -191,7 +199,7 @@ function premiosHtml(S, d, c) {
   const scorers = scorer ? card('Máximos anotadores', 'Premio · el que más puntos suma', 'puntos', leaderItems(S, scorer), false)
     : manual('Máximos anotadores', 'Premio · el que más puntos suma');
   return `<section class="hf-sec"><h2><b>Premiación</b> del torneo</h2><p class="lead-p">Los premios que entrega la academia según el <a href="reglamento.html">reglamento</a>.</p><div class="hf-grid">
-    ${place('Campeón', 'Primer lugar', d.champ && d.champ.c)}${place('Subcampeón', 'Segundo lugar', d.champ && d.champ.r)}${scorers}
+    ${place('Campeón', 'Primer lugar', d.champ && d.champ.c)}${place('Subcampeón', 'Segundo lugar', d.champ && d.champ.r)}${place('Tercer lugar', 'Tercer puesto', d.champ && d.champ.b)}${scorers}
     ${manual('Jugador más valioso', 'Premio MVP', 'mvpM')}${manual('Jugadora más valiosa', 'Premio MVP', 'mvpF')}
     ${manual('Jugador más disciplinado', 'Premio especial', 'discM')}${manual('Jugadora más disciplinada', 'Premio especial', 'discF')}</div></section>`;
 }

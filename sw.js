@@ -2,9 +2,9 @@
    - Archivos propios: red primero, con copia guardada como respaldo.
    - Librerías de Firebase y fuentes (versionadas): copia primero.
    - Las consultas a Firestore no pasan por aquí; su propio caché guarda los datos. */
-const CACHE = 'hoopz-v79';
+const CACHE = 'hoopz-v80';
 const SHELL = ['./', 'index.html', 'resultados.html', 'posiciones.html', 'llaves.html', 'estadisticas.html', 'salon.html', 'reglamento.html', 'assets/reglamento-torneo-hoopz-2026.pdf','equipos.html', 'partido.html', 'tv.html', 'hoopzlive.html', 'mesa.html', 'boleta.html', 'assets/logo-boleta.png', 'captura.html', 'sorteo.html', 'presentacion.html', 'presentacion-llaves.html', 'podio.html', 'admin.html',
-  'css/styles.css?v=70', 'js/firebase-config.js?v=70', 'js/core.js?v=70', 'js/seed.js?v=70', 'js/ui.js?v=70', 'js/store-firebase.js',
+  'css/styles.css?v=71', 'js/firebase-config.js?v=71', 'js/core.js?v=71', 'js/seed.js?v=71', 'js/ui.js?v=71', 'js/store-firebase.js',
   'assets/logo.jpg', 'assets/hero.webp', 'assets/bg-hoop.jpg', 'icons/icon-192.png'];
 const STATIC_HOSTS = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
