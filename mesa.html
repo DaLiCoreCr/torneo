@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=76">
+<link rel="stylesheet" href="css/styles.css?v=77">
 <style>
   /* Color de camiseta de cada equipo (se elige antes del partido y se usa en Hoopz Live) */
   .kit { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: var(--k, #888); vertical-align: -1px; margin-right: 6px; }
@@ -27,10 +27,10 @@
 </head>
 <body>
 <main><div class="wrap mesa"><div id="app"></div></div></main>
-<script src="js/firebase-config.js?v=76"></script>
-<script src="js/core.js?v=76"></script>
-<script src="js/seed.js?v=76"></script>
-<script src="js/ui.js?v=76"></script>
+<script src="js/firebase-config.js?v=77"></script>
+<script src="js/core.js?v=77"></script>
+<script src="js/seed.js?v=77"></script>
+<script src="js/ui.js?v=77"></script>
 <script>
 T.load().then(() => {
 UI.layout('');
@@ -240,14 +240,14 @@ app.addEventListener('click', e => {
     case 'tf': m(x => T.addEvent(x, { team: side, pid: null, type: 'TF' })); UI.toast('Falta técnica al equipo (' + T.techFouls(T.game(gid), side) + ')'); break;
     case 'undo': if (g.events.length) { m(x => T.undo(x)); UI.toast('Última jugada deshecha'); } break;
     case 'next': m(x => T.nextPeriod(x)); break;
-    case 'endyes': m(x => T.finishGame(x)); break;
+    case 'endyes': m(x => T.finishGame(x)); UI.offerPodium(gid); break;
     case 'endno': endDismissed = g.id + ':' + g.clock.period; render(); break;
     case 'finish': {
       const timeUp = g.clock.period >= S.config.rules.periods && !g.clock.running && T.remaining(g) <= 0 && g.score.h !== g.score.a;
       const left = T.fmtClock(T.remaining(g));
       const msg = timeUp ? 'El tiempo terminó y no hay empate.\nMarcador final: ' + g.score.h + '–' + g.score.a + '\n\n¿Finalizamos el partido?'
         : '⚠ EL TIEMPO NO HA TERMINADO\n\nVa en ' + T.periodLabel(g.clock.period) + ' con ' + left + ' por jugar' + (g.clock.running ? ' (el reloj está corriendo)' : '') + '.\nMarcador: ' + g.score.h + '–' + g.score.a + '\n\n¿Seguro que desea FINALIZAR el partido?';
-      if (confirm(msg)) { m(x => T.finishGame(x)); }
+      if (confirm(msg)) { m(x => T.finishGame(x)); UI.offerPodium(gid); }
       break;
     }
     case 'reopen': m(x => { x.status = 'live'; }); break;

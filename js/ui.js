@@ -455,5 +455,14 @@
   }
   addEventListener('resize', () => { if (document.body.classList.contains('tv')) fitTV(); });
 
-  w.UI = { logoOf, fitTV, initials, fmtDate, fmtTime, catName, team, badge, capMark, byDate, clockText, layout, tick, autoRefresh, getCat, catPicker, gameCard, bracketView, standingsTable, toast, gate, scoreFx, shareResult, reminders };
+  /* Al finalizar la final de una categoría: pregunta si se presenta el podio (pantalla limpia con un botón ▶ para revelarlo) */
+  function offerPodium(id) {
+    const g = T.game(id);
+    if (!g || g.stage !== 'final' || g.status !== 'final') return;
+    if (!confirm('Terminó la final de ' + catName(T.state(), g.cat) + '.\n\n¿Presentar el podio ahora?')) return;
+    const url = 'podio.html?clean=1&cat=' + encodeURIComponent(g.cat);
+    if (!window.open(url, '_blank')) location.href = url;
+  }
+
+  w.UI = { offerPodium, logoOf, fitTV, initials, fmtDate, fmtTime, catName, team, badge, capMark, byDate, clockText, layout, tick, autoRefresh, getCat, catPicker, gameCard, bracketView, standingsTable, toast, gate, scoreFx, shareResult, reminders };
 })(window);
