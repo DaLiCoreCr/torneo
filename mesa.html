@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=75">
+<link rel="stylesheet" href="css/styles.css?v=76">
 <style>
   /* Color de camiseta de cada equipo (se elige antes del partido y se usa en Hoopz Live) */
   .kit { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: var(--k, #888); vertical-align: -1px; margin-right: 6px; }
@@ -27,10 +27,10 @@
 </head>
 <body>
 <main><div class="wrap mesa"><div id="app"></div></div></main>
-<script src="js/firebase-config.js?v=75"></script>
-<script src="js/core.js?v=75"></script>
-<script src="js/seed.js?v=75"></script>
-<script src="js/ui.js?v=75"></script>
+<script src="js/firebase-config.js?v=76"></script>
+<script src="js/core.js?v=76"></script>
+<script src="js/seed.js?v=76"></script>
+<script src="js/ui.js?v=76"></script>
 <script>
 T.load().then(() => {
 UI.layout('');
@@ -103,7 +103,7 @@ function control(S, g) {
   const sameKit = kit('h') && kit('h').toLowerCase() === kit('a').toLowerCase();
   const kitRow = `<div class="kitrow"><span class="muted">Camiseta:</span>${kitPick('h', h)}${kitPick('a', a)}${sameKit ? '<span style="color:var(--live)">⚠ Los dos equipos tienen el mismo color</span>' : ''}</div>`;
   const teamBox = (k, t) => `<div class="m-team ${side === k ? 'on' : ''}" data-act="side" data-s="${k}"><small>${k === 'h' ? 'Local' : 'Visitante'}</small><h3>${kit(k) ? `<i class="kit" style="--k:${esc(kit(k))}"></i>` : ''}${esc(t.name)}</h3><div class="s">${g.score[k]}</div>
-    <div class="meta">Faltas ${T.periodLabel(g.clock.period)}: <b>${T.teamFouls(g, k, g.clock.period)}</b>${T.teamFouls(g, k, g.clock.period) >= R.bonusFouls ? ' <span class="bonus">BONUS</span>' : ''} · TM: ${Math.max(0, R.timeouts - T.timeoutsUsed(g, k))}</div></div>`;
+    <div class="meta">Faltas ${T.periodLabel(g.clock.period)}: <b>${T.teamFouls(g, k, g.clock.period)}</b>${T.teamFouls(g, k, g.clock.period) >= R.bonusFouls ? ' <span class="bonus">BONUS</span>' : ''} · TM: ${Math.max(0, R.timeouts - T.timeoutsUsed(g, k))}${T.techFouls(g, k) ? ` · Téc: <b>${T.techFouls(g, k)}</b>` : ''}</div></div>`;
 
   let endBtn = '';
   if (g.status === 'final') endBtn = '<button class="btn ghost" data-act="reopen">Reabrir partido</button>';
@@ -151,7 +151,8 @@ function control(S, g) {
     ${g.status === 'final' ? '' : kitRow}
     <div class="row" style="margin-bottom:10px">${endBtn}${T.isUnstarted(g) ? '<button class="btn sm ghost" data-act="unstart" title="Deja el partido como programado, sin iniciar">Volver a programado</button>' : ''}</div>
     <div class="row" style="justify-content:space-between"><h3 style="font-size:22px">${esc(cur.name)}</h3>
-      <button class="btn sm" data-act="tmo" ${T.timeoutsUsed(g, side) >= R.timeouts || g.status === 'final' ? 'disabled' : ''}>Tiempo muerto</button></div>
+      <span class="row" style="gap:6px"><button class="btn sm" data-act="tf" title="Se anota al equipo, no a un jugador" ${g.status === 'final' ? 'disabled' : ''}>Falta técnica</button>
+      <button class="btn sm" data-act="tmo" ${T.timeoutsUsed(g, side) >= R.timeouts || g.status === 'final' ? 'disabled' : ''}>Tiempo muerto</button></span></div>
     ${g.status === 'final' ? '' : modeBar}
     <div class="mwork"><div class="players">${players}</div>
     ${g.status === 'final' ? '' : subMode ? subCard : pad}${g.status === 'final' || selP || subMode ? '' : '<div class="hint">Toca el número del jugador y luego la jugada.</div>'}</div>
@@ -236,6 +237,7 @@ app.addEventListener('click', e => {
       sel = null; render(); break;
     }
     case 'tmo': m(x => { T.addEvent(x, { team: side, pid: null, type: 'TMO' }); T.pauseClock(x); }); UI.toast('Tiempo muerto'); break;
+    case 'tf': m(x => T.addEvent(x, { team: side, pid: null, type: 'TF' })); UI.toast('Falta técnica al equipo (' + T.techFouls(T.game(gid), side) + ')'); break;
     case 'undo': if (g.events.length) { m(x => T.undo(x)); UI.toast('Última jugada deshecha'); } break;
     case 'next': m(x => T.nextPeriod(x)); break;
     case 'endyes': m(x => T.finishGame(x)); break;

@@ -37,6 +37,7 @@
     FOUL: { l: 'Falta cometida', name: 'Falta cometida', lvl: 0, k: 'foul' },
     FD: { l: 'Falta recibida', name: 'Falta recibida', lvl: 2, k: 'stat' },
     TMO: { l: 'Tiempo muerto', name: 'Tiempo muerto', lvl: 0, team: true },
+    TF: { l: 'Falta técnica', name: 'Falta técnica', lvl: 0, team: true }, // se anota al equipo (sin jugador) y no cuenta en las colectivas
     SUB_IN: { l: 'Entra', name: 'Entra a cancha', lvl: 0, sub: true },
     SUB_OUT: { l: 'Sale', name: 'Sale a la banca', lvl: 0, sub: true }
   };
@@ -125,7 +126,7 @@
     g.events.push(Object.assign({ id: uid('e'), p: g.clock.period, c: remaining(g), ts: Date.now() }, ev));
     g.score = score(g.events);
     // Un tiempo muerto o un cambio (p. ej. el quinteto inicial) no inician el partido: solo el reloj o una jugada lo ponen en vivo
-    if (g.status === 'scheduled' && ev.type !== 'TMO' && !(ACTIONS[ev.type] && ACTIONS[ev.type].sub)) g.status = 'live';
+    if (g.status === 'scheduled' && ev.type !== 'TMO' && ev.type !== 'TF' && !(ACTIONS[ev.type] && ACTIONS[ev.type].sub)) g.status = 'live';
   }
   /* Un partido en vivo sin jugadas, con el reloj detenido en el primer período, vuelve a "programado" */
   const isUnstarted = g => g.status === 'live' && !g.events.length && !g.clock.running && g.clock.period === 1 && !g.forfeit;
@@ -206,6 +207,7 @@
   }
 
   const teamFouls = (g, team, period) => g.events.filter(e => e.team === team && e.type === 'FOUL' && e.p === period).length;
+  const techFouls = (g, team) => g.events.filter(e => e.team === team && e.type === 'TF').length;
   const timeoutsUsed = (g, team) => g.events.filter(e => e.team === team && e.type === 'TMO').length;
 
   /* ---------- Estadísticas ---------- */
@@ -610,7 +612,7 @@
     KEY, esc, uid, DEFAULT_CONFIG, ACTIONS, MODES,
     load, reload, mutate, subscribe, replaceAll, state: () => state, game, cfg,
     periodLen, periodMinutes, otMinutes, periodLabel, remaining, fmtClock,
-    onCourt, hasSubs, minutesPM, newGame, score, addEvent, undo, isUnstarted, resetToScheduled, startClock, pauseClock, setClock, nextPeriod, finishGame, removeEvent, forfeitGame, clearForfeit, teamFouls, timeoutsUsed,
+    onCourt, hasSubs, minutesPM, newGame, score, addEvent, undo, isUnstarted, resetToScheduled, startClock, pauseClock, setClock, nextPeriod, finishGame, removeEvent, forfeitGame, clearForfeit, teamFouls, techFouls, timeoutsUsed,
     blank, playerStats, derive, sumStats, pct, playerIndex, tournamentStats, standings
   };
 })(window);
