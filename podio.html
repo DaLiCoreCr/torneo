@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=77">
+<link rel="stylesheet" href="css/styles.css?v=78">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -44,7 +44,7 @@
   .pd.on .who { opacity: 1; transform: none; }
   .pd .badge { width: clamp(70px, min(14vw, 20vh), 190px); height: clamp(70px, min(14vw, 20vh), 190px); font-size: clamp(26px, 5vw, 64px); margin: 0 auto 12px; border-color: var(--m); box-shadow: 0 0 0 4px rgba(0, 0, 0, .55), 0 0 0 6px var(--m2), 0 12px 40px -8px var(--glow); }
   .pd.first .badge { width: clamp(90px, min(18vw, 27vh), 250px); height: clamp(90px, min(18vw, 27vh), 250px); font-size: clamp(32px, 6vw, 80px); box-shadow: 0 0 0 5px rgba(0, 0, 0, .55), 0 0 0 8px var(--m), 0 0 60px 6px rgba(201, 168, 76, .5); }
-  .pd .crown { width: clamp(34px, 5.2vw, 72px); margin-bottom: -4px; filter: drop-shadow(0 4px 14px rgba(201, 168, 76, .7)); animation: pdfloat 3.2s ease-in-out infinite; }
+  .pd .crown { width: clamp(34px, 5.2vw, 72px); margin-bottom: clamp(10px, 1.3vw, 18px); filter: drop-shadow(0 4px 14px rgba(201, 168, 76, .7)); animation: pdfloat 3.2s ease-in-out infinite; }
   @keyframes pdfloat { 50% { transform: translateY(-6px); } }
   .pd .medal { display: inline-block; padding: 4px 16px 3px; border: 1px solid var(--m); color: var(--m); background: rgba(0, 0, 0, .45); font: 600 clamp(10px, 1.25vw, 15px)/1.2 Inter, sans-serif; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 8px; border-radius: 2px; }
   .pd.first .medal { background: linear-gradient(180deg, #f3dc8a, #b8932f); color: #111; border-color: transparent; }
@@ -90,10 +90,10 @@
 <body>
 <main><div class="wrap pres"><div id="app"></div></div></main>
 <div class="reveal" id="reveal"></div>
-<script src="js/firebase-config.js?v=77"></script>
-<script src="js/core.js?v=77"></script>
-<script src="js/seed.js?v=77"></script>
-<script src="js/ui.js?v=77"></script>
+<script src="js/firebase-config.js?v=78"></script>
+<script src="js/core.js?v=78"></script>
+<script src="js/seed.js?v=78"></script>
+<script src="js/ui.js?v=78"></script>
 <script>
 /* Podio por categoría: campeón, subcampeón y tercer lugar con escudo y nombre. Todo se calcula con los resultados guardados; no escribe nada. */
 T.load({ live: false }).then(() => {
