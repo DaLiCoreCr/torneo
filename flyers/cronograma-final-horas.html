@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Flyer Cronograma con horas – Gran Final Hoopz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(../assets/fonts/bebas.ttf)}
+@font-face{font-family:'Inter';font-weight:500;src:url(../assets/fonts/inter-500.ttf)}
+@font-face{font-family:'Inter';font-weight:700;src:url(../assets/fonts/inter-700.ttf)}
+:root{--gold:#c9a84c;--gold2:#f1d37a;--gold3:#8f7326;--bg:#09090a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:var(--bg);font-family:'Inter',sans-serif;color:#f4f1e8;overflow:hidden}
+.f{position:relative;width:1080px;height:1350px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(../assets/bg-hoop.jpg) center/cover;opacity:.28}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 30% at 50% 22%,rgba(201,168,76,.24),transparent 70%),linear-gradient(180deg,rgba(9,9,10,.55),rgba(9,9,10,.86) 40%,#09090a 92%)}
+.frame{position:absolute;inset:34px;border:1px solid rgba(201,168,76,.55)}
+.frame:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,168,76,.18)}
+.in{position:relative;height:100%;padding:64px 90px 62px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand{height:130px;mix-blend-mode:screen}
+.over{margin-top:22px;font-weight:700;font-size:19px;letter-spacing:.5em;padding-left:.5em;color:#d9d4c3;text-transform:uppercase}
+.rule{display:flex;align-items:center;gap:18px;width:100%;margin-top:20px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.rule s{width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.pre{margin-top:22px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:48px;color:var(--gold2);line-height:1}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:136px;line-height:.9;letter-spacing:.08em;padding-left:.08em;margin-top:4px;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.5)) drop-shadow(0 0 30px rgba(201,168,76,.25))}
+.sub{margin-top:6px;font-weight:500;font-size:20px;letter-spacing:.34em;padding-left:.34em;color:#cfcab8;text-transform:uppercase}
+.list{position:relative;width:100%;margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.list:before{content:"";position:absolute;left:51px;top:40px;bottom:40px;width:2px;background:linear-gradient(180deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent);opacity:.55}
+.it{position:relative;display:flex;align-items:center;gap:26px;text-align:left;height:96px;padding:0 28px 0 0;background:linear-gradient(90deg,rgba(32,29,22,.9),rgba(16,15,13,.9));border:1px solid rgba(201,168,76,.35)}
+.n{flex:none;width:104px;height:100%;display:grid;place-items:center;font-family:'Bebas Neue';font-size:56px;color:var(--gold2);border-right:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.08)}
+.t small{display:block;font-weight:700;font-size:15px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+.t b{display:block;margin-top:6px;font-family:'Bebas Neue';font-weight:400;font-size:46px;letter-spacing:.05em;line-height:1;color:#fbf7ea}
+.t b em{font-style:normal;color:var(--gold2)}
+.it.fin{border:1px solid var(--gold);background:linear-gradient(90deg,rgba(201,168,76,.28),rgba(30,26,16,.95));box-shadow:0 0 34px rgba(201,168,76,.22)}
+.it.fin .n{background:var(--gold);color:#0a0a0a;border-right:0}
+.t{flex:1}
+.h{flex:none;text-align:right;padding-left:20px;border-left:1px solid rgba(201,168,76,.35);height:60px;display:flex;flex-direction:column;justify-content:center;min-width:210px}
+.h b{font-family:'Bebas Neue';font-weight:400;font-size:46px;letter-spacing:.04em;line-height:1;color:var(--gold2)}
+.h small{display:block;margin-top:4px;font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--soft);text-transform:uppercase}
+.when{margin-top:14px;font-weight:700;font-size:19px;letter-spacing:.3em;padding-left:.3em;color:var(--gold2);text-transform:uppercase}
+.it.ev .t small{color:#d9d4c3}
+.nota{margin-top:18px;font-weight:700;font-size:14px;letter-spacing:.3em;padding-left:.3em;color:var(--soft);text-transform:uppercase}
+.foot{margin-top:auto;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:32px;color:#e6dfc8}
+.foot b{font-style:normal;font-weight:600;color:var(--gold2)}
+</style></head><body>
+<div class="f"><div class="bg"></div><div class="shade"></div><div class="frame"></div>
+<div class="in">
+  <img class="brand" src="hoopz-academia.png" alt="Hoopz Academia de Baloncesto">
+  <div class="over">Torneo Interno 2026</div>
+  <div class="rule"><i></i><s></s><i></i></div>
+  <div class="pre">Programa de la</div>
+  <h1>GRAN FINAL</h1>
+  <div class="sub">Así viviremos la jornada</div>
+  <div class="when">Viernes 11 Dic · Colegio Del Valle</div>
+
+  <div class="list">
+    <div class="it"><div class="n">1</div><div class="t"><small>Partido por el tercer lugar</small><b>Categoría <em>U12</em></b></div><div class="h"><b>5:00 PM</b></div></div>
+    <div class="it"><div class="n">2</div><div class="t"><small>Partido por el tercer lugar</small><b>Categoría <em>Plus 12</em></b></div><div class="h"><b>6:00 PM</b></div></div>
+    <div class="it ev"><div class="n">3</div><div class="t"><small>Competencia especial</small><b>Torneo de Caballitos</b></div><div class="h"><b>7:00 PM</b></div></div>
+    <div class="it fin"><div class="n">4</div><div class="t"><small>Gran final</small><b>Categoría U12</b></div><div class="h"><b>7:45 PM</b></div></div>
+    <div class="it ev"><div class="n">5</div><div class="t"><small>Competencia especial</small><b>Torneo de Triples</b></div><div class="h"><b>8:45 PM</b></div></div>
+    <div class="it fin"><div class="n">6</div><div class="t"><small>Gran final</small><b>Categoría Plus 12</b></div><div class="h"><b>9:30 PM</b></div></div>
+  </div>
+
+  <div class="nota">Horarios aproximados · sujetos a cambios</div>
+
+  <div class="foot">Acompáñanos y <b>alienta a nuestros jugadores</b></div>
+</div></div></body></html>

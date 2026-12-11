@@ -116,12 +116,17 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
     idx = j; n++; publish(); ui(); schedule();
   }
   function schedule() {
-    clearTimeout(timer); tDur = 0;
+    tmClear(); tDur = 0;
     const s = steps[idx];
     if (!auto || black || idx >= R().to) return;
     tDur = duration(s, interval); tStart = Date.now();
-    timer = setTimeout(() => go(idx + 1), tDur);
+    tmSet(tDur, () => go(idx + 1));
   }
+  /* temporizador en un Worker: el navegador no lo frena aunque esta ventana quede tapada por la pantalla pública */
+  let wk = null, wkCb = null;
+  try { wk = new Worker(URL.createObjectURL(new Blob(['let t;onmessage=e=>{clearTimeout(t);if(e.data>0)t=setTimeout(()=>postMessage(1),e.data)}'], { type: 'text/javascript' }))); wk.onmessage = () => { const f = wkCb; wkCb = null; if (f) f(); }; } catch (e) { wk = null; }
+  function tmSet(ms, fn) { if (wk) { wkCb = fn; wk.postMessage(ms); } else timer = setTimeout(fn, ms); }
+  function tmClear() { clearTimeout(timer); wkCb = null; if (wk) wk.postMessage(0); }
 
   /* ----- interfaz ----- */
   const list = $('list');

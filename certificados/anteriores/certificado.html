@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Certificado – Torneo Interno Hoopz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ==== USO ====
+   Abrir con parámetros:  certificado.html?nombre=Valentina%20Pérez&premio=Campeón&cat=U12
+   Parámetros: nombre, premio, cat, fecha, lugar, firma1, cargo1, firma2, cargo2, tema=claro (ahorra tinta)
+   Imprimir: Letter horizontal, sin márgenes, con "gráficos de fondo". */
+@font-face{font-family:'Bebas Neue';src:url(../assets/fonts/bebas.ttf)}
+@font-face{font-family:'Inter';font-weight:500;src:url(../assets/fonts/inter-500.ttf)}
+@font-face{font-family:'Inter';font-weight:700;src:url(../assets/fonts/inter-700.ttf)}
+@page{size:11in 8.5in;margin:0}
+:root{--gold:#c9a84c;--gold2:#f1d37a;--gold3:#8f7326;--bg:#09090a;--ink:#f4f1e8;--soft:#cfcab8;--card:rgba(201,168,76,.08)}
+body.claro{--bg:#fbf8ef;--ink:#17150f;--soft:#5b5646;--gold:#a8862a;--gold2:#c9a84c;--gold3:#7a5f17;--card:rgba(168,134,42,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:1056px;height:816px}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ink);overflow:hidden}
+.c{position:relative;width:1056px;height:816px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(../assets/bg-hoop.jpg) center/cover;opacity:.22}
+body.claro .bg{opacity:.05}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 40%,rgba(201,168,76,.22),transparent 72%),linear-gradient(180deg,transparent 40%,var(--bg) 100%);opacity:.9}
+body.claro .shade{background:radial-gradient(ellipse 60% 55% at 50% 40%,rgba(201,168,76,.18),transparent 72%)}
+.bar{position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(115deg,var(--gold) 0 34px,var(--bg) 34px 50px)}
+.top{top:0}.bot{bottom:0}
+.frame{position:absolute;inset:30px;border:1px solid var(--gold)}
+.frame:before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.k{position:absolute;width:34px;height:34px;border:4px solid var(--gold)}
+.k.a{top:24px;left:24px;border-right:0;border-bottom:0}.k.b{top:24px;right:24px;border-left:0;border-bottom:0}
+.k.c2{bottom:24px;left:24px;border-right:0;border-top:0}.k.d{bottom:24px;right:24px;border-left:0;border-top:0}
+.in{position:relative;height:100%;padding:46px 90px 52px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand{height:88px;mix-blend-mode:screen}
+body.claro .brand{mix-blend-mode:normal;background:#09090a;padding:6px 22px;border-radius:4px}
+h1{margin-top:12px;font-family:'Bebas Neue';font-weight:400;font-size:74px;line-height:.95;letter-spacing:.14em;padding-left:.14em;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;color:transparent}
+.sub{margin-top:4px;font-weight:700;font-size:14px;letter-spacing:.5em;padding-left:.5em;color:var(--soft);text-transform:uppercase}
+.rule{display:flex;align-items:center;gap:14px;width:420px;margin-top:14px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.rule s{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.pre{margin-top:26px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:25px;color:var(--soft)}
+.name{margin-top:2px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:72px;line-height:1.1;color:var(--ink);min-width:640px;padding:0 20px 6px;border-bottom:1px solid var(--gold)}
+.txt{margin-top:26px;font-size:15px;letter-spacing:.04em;color:var(--soft)}
+.premio{margin-top:10px;font-family:'Bebas Neue';font-size:72px;line-height:1;letter-spacing:.1em;padding-left:.1em;color:var(--gold2)}
+body.claro .premio{color:var(--gold)}
+.cat{margin-top:12px;font-weight:700;font-size:15px;letter-spacing:.34em;padding-left:.34em;color:var(--ink);text-transform:uppercase}
+.cat em{font-style:normal;color:var(--gold)}
+.foot{margin-top:auto;padding-top:14px;width:100%;display:grid;grid-template-columns:1fr 150px 1fr;align-items:end;gap:20px}
+.sig{text-align:center}
+.sig .l{height:1px;background:var(--gold);margin-bottom:8px}
+.sig b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;min-height:24px}
+.sig small{display:block;font-weight:700;font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:2px}
+.seal{width:112px;height:112px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.seal div{width:92px;height:92px;border-radius:50%;border:2px solid rgba(10,10,10,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0a0a0a;font-family:'Bebas Neue';line-height:.95}
+.seal b{font-size:31px;letter-spacing:.06em;font-weight:400}
+.seal span{font-size:15px;letter-spacing:.2em;padding-left:.2em}
+.seal i{font-style:normal;font-size:11px;margin-bottom:2px}
+.meta{margin-top:22px;text-align:center;font-weight:500;font-size:12px;letter-spacing:.3em;color:var(--soft);text-transform:uppercase}
+</style></head><body>
+<div class="c"><div class="bg"></div><div class="shade"></div>
+<div class="bar top"></div><div class="bar bot"></div><div class="frame"></div>
+<i class="k a"></i><i class="k b"></i><i class="k c2"></i><i class="k d"></i>
+<div class="in">
+  <img class="brand" src="../flyers/hoopz-academia.png" alt="Hoopz Academia de Baloncesto">
+  <h1>CERTIFICADO</h1>
+  <div class="sub">de Reconocimiento</div>
+  <div class="rule"><i></i><s></s><i></i></div>
+  <div class="pre">Se otorga a</div>
+  <div class="name" id="nombre">Nombre del jugador</div>
+  <div class="txt">por su destacada participación en el Torneo Interno Hoopz 2026 y haber obtenido el título de</div>
+  <div class="premio" id="premio">Campeón</div>
+  <div class="cat">Categoría <em id="cat">U12</em></div>
+
+  <div class="meta" id="meta">Colegio Del Valle · Pérez Zeledón · Diciembre 2026</div>
+
+  <div class="foot">
+    <div class="sig"><div class="l"></div><b id="firma1"></b><small id="cargo1">Dirección</small></div>
+    <div class="seal"><div><i>★ ★ ★</i><b>HOOPZ</b><span>2026</span></div></div>
+    <div class="sig"><div class="l"></div><b id="firma2"></b><small id="cargo2">Coordinación del torneo</small></div>
+  </div>
+</div>
+</div>
+<script>
+const q=new URLSearchParams(location.search), $=i=>document.getElementById(i);
+['nombre','premio','cat','firma1','cargo1','firma2','cargo2'].forEach(k=>{if(q.has(k))$(k).textContent=q.get(k)});
+const m=[q.get('lugar'),q.get('fecha')].filter(Boolean); if(q.has('lugar')||q.has('fecha'))$('meta').textContent=m.join(' · ');
+if(q.get('tema')==='claro')document.body.classList.add('claro');
+</script></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Flyer Gran Final – Torneo interno Hoopz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(../assets/fonts/bebas.ttf)}
+@font-face{font-family:'Inter';font-weight:500;src:url(../assets/fonts/inter-500.ttf)}
+@font-face{font-family:'Inter';font-weight:700;src:url(../assets/fonts/inter-700.ttf)}
+:root{--gold:#c9a84c;--gold2:#f1d37a;--gold3:#8f7326;--bg:#09090a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:var(--bg);font-family:'Inter',sans-serif;color:#f4f1e8;overflow:hidden}
+.f{position:relative;width:1080px;height:1350px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(../assets/bg-hoop.jpg) center/cover;opacity:.32}
+.shade{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 38% at 50% 30%,rgba(201,168,76,.26),transparent 70%),
+  linear-gradient(180deg,rgba(9,9,10,.55),rgba(9,9,10,.82) 45%,#09090a 92%)}
+/* marco fino */
+.frame{position:absolute;inset:34px;border:1px solid rgba(201,168,76,.55)}
+.frame:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,168,76,.18)}
+.in{position:relative;height:100%;padding:70px 90px 66px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand{height:160px;mix-blend-mode:screen}
+.over{margin-top:30px;font-weight:700;font-size:21px;letter-spacing:.5em;padding-left:.5em;color:#d9d4c3;text-transform:uppercase}
+.rule{display:flex;align-items:center;gap:18px;width:100%;margin-top:26px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.rule s{width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.pre{margin-top:34px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:62px;color:var(--gold2);letter-spacing:.02em;line-height:1}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:300px;line-height:.82;letter-spacing:.06em;padding-left:.06em;margin-top:6px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 0 rgba(0,0,0,.5)) drop-shadow(0 0 40px rgba(201,168,76,.28))}
+.sub{margin-top:20px;font-weight:500;font-size:25px;letter-spacing:.34em;padding-left:.34em;color:#cfcab8;text-transform:uppercase}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:34px;width:100%;margin-top:40px}
+.cat{position:relative;padding:34px 10px 36px;background:linear-gradient(180deg,rgba(32,29,22,.92),rgba(16,15,13,.95));border:1px solid rgba(201,168,76,.6);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.cat:before,.cat:after{content:"";position:absolute;width:26px;height:26px;border:3px solid var(--gold)}
+.cat:before{top:-3px;left:-3px;border-right:0;border-bottom:0}
+.cat:after{bottom:-3px;right:-3px;border-left:0;border-top:0}
+.cat small{display:block;font-weight:700;font-size:18px;letter-spacing:.42em;padding-left:.42em;color:var(--gold);text-transform:uppercase}
+.cat b{display:block;margin-top:10px;font-family:'Bebas Neue';font-weight:400;font-size:136px;line-height:1;letter-spacing:.05em;color:#fbf7ea}
+.cat em{display:block;margin:14px auto 0;width:64px;height:2px;background:var(--gold)}
+.when{margin-top:38px;width:100%;display:flex;align-items:center;justify-content:center;gap:0;border-top:1px solid rgba(201,168,76,.35);border-bottom:1px solid rgba(201,168,76,.35);padding:20px 0}
+.when div{flex:1;padding:0 10px}
+.when div+div{border-left:1px solid rgba(201,168,76,.35)}
+.when small{display:block;font-weight:700;font-size:15px;letter-spacing:.4em;padding-left:.4em;color:var(--gold);text-transform:uppercase}
+.when span{display:block;margin-top:9px;font-family:'Bebas Neue';font-size:36px;letter-spacing:.05em;color:#fbf7ea;line-height:1}
+.foot{margin-top:auto;padding-top:20px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:36px;color:#e6dfc8;letter-spacing:.01em}
+.foot b{font-style:normal;font-weight:600;color:var(--gold2)}
+.val{margin-top:16px;font-weight:500;font-size:15px;letter-spacing:.3em;padding-left:.3em;color:#8f8a78;text-transform:uppercase}
+</style></head><body>
+<div class="f"><div class="bg"></div><div class="shade"></div><div class="frame"></div>
+<div class="in">
+  <img class="brand" src="hoopz-academia.png" alt="Hoopz Academia de Baloncesto">
+  <div class="over">Torneo Interno 2026</div>
+  <div class="rule"><i></i><s></s><i></i></div>
+  <div class="pre">La gran</div>
+  <h1>FINAL</h1>
+  <div class="sub">Dos categorías · Dos campeones</div>
+
+  <div class="cats">
+    <div class="cat"><small>Categoría</small><b>U12</b><em></em></div>
+    <div class="cat"><small>Categoría</small><b>PLUS 12</b><em></em></div>
+  </div>
+
+  <!-- EDITAR: fecha, hora y lugar de la final -->
+  <div class="when">
+    <div><small>Fecha</small><span id="fecha">Viernes 11 Dic</span></div>
+    <div><small>Hora</small><span id="hora">Desde 5:00 PM</span></div>
+    <div><small>Lugar</small><span id="lugar">Colegio Del Valle</span></div>
+  </div>
+
+  <div class="foot">Te esperamos para vivir <b>la gran final</b></div>
+</div></div></body></html>

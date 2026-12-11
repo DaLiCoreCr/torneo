@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Certificado deportivo – Torneo Interno Hoopz 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* ==== USO ====
+   certificado-deportivo.html?premio=mvp&genero=f&cat=Plus%2012&nombre=Nombre%20Apellido
+   premio: disciplina | mvp | triples | anotador      genero: m | f      cat: U12 | Plus 12
+   Sin "nombre" muestra "Nombre del jugador/a"; con nombre= (vacío) deja la línea en blanco.
+   Otros: lugar, fecha, firma1, cargo1, firma2, cargo2, tema=bn (blanco y negro) | tema=ahorro (blanco y negro con menos tinta)
+   Hoja: 11 x 7.33 in (proporción de la imagen base). Al imprimir en Letter, "ajustar a la página". */
+@font-face{font-family:'Inter';font-weight:500;src:url(../assets/fonts/inter-500.ttf)}
+@font-face{font-family:'Inter';font-weight:700;src:url(../assets/fonts/inter-700.ttf)}
+@font-face{font-family:'Bebas Neue';src:url(../assets/fonts/bebas.ttf)}
+@page{size:11in 7.3333in;margin:0}
+:root{--ink:#16130c;--gold:#b8922e;--gold2:#d9b955;--soft:#4a4536}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:1056px;height:704px;overflow:hidden;background:#f6f1e7}
+.wrap{position:relative;width:1056px;height:704px;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1536px;height:1024px;transform:scale(.6875);transform-origin:0 0;background:url(../assets/cert-base.jpg) 0 0/1536px 1024px;font-family:'Inter',sans-serif;color:var(--ink)}
+.abs{position:absolute;left:0;width:1536px;text-align:center}
+.emb{position:absolute;left:668px;top:14px;height:136px}
+.brand{top:158px;font-weight:700;font-size:21px;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase}
+.ln{position:absolute;height:3px;background:linear-gradient(90deg,transparent,var(--gold))}
+h1{top:236px;font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:128px;line-height:1;letter-spacing:.015em;color:#14110a;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.rib{position:absolute;top:350px;left:446px;width:644px;height:50px;background:linear-gradient(180deg,#ecd07a,#d4b254 45%,#b8922e);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%,22px 50%);display:grid;place-items:center;font-family:'Alfa Slab One',serif;font-size:27px;letter-spacing:.3em;padding-left:.3em;color:#1b1608;text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.pre{top:420px;font-size:29px;font-weight:500;color:var(--soft)}
+.name{position:absolute;left:236px;width:1034px;top:452px;height:122px;display:grid;place-items:center;font-family:'Great Vibes',cursive;font-size:108px;line-height:1;white-space:nowrap}
+.nl{position:absolute;left:236px;width:1036px;top:576px;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 6%,var(--gold) 100%)}
+.por{top:596px;font-size:33px;font-weight:500;color:var(--soft)}
+.premio{top:644px;font-family:'Alfa Slab One',Georgia,serif;font-size:52px;line-height:1.15;letter-spacing:.02em;white-space:nowrap;color:var(--gold);text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.cat{top:716px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:700;font-size:22px;letter-spacing:.38em}
+.cat b{font-family:'Bebas Neue';font-weight:400;font-size:50px;letter-spacing:.1em;color:#fff;background:var(--ink);padding:6px 32px 2px;line-height:1.05;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.sl{position:absolute;top:862px;height:2px;background:var(--ink)}
+.sg{top:872px;font-size:25px;font-weight:500;width:386px}
+.sg small{display:block;margin-top:2px;font-size:25px}
+.fb{position:absolute;left:96px;top:948px;font-weight:500;font-size:16px;letter-spacing:.14em;line-height:1.6;white-space:nowrap;text-transform:uppercase;color:#3a3527;text-align:left}
+#seal{position:absolute;left:663px;top:768px}
+body.bn .stage{background-image:url(../assets/cert-base-bn.jpg);--gold:#4a4a4a;--gold2:#6a6a6a}
+body.ahorro .stage{background-image:url(../assets/cert-base-bn-ahorro.jpg)}
+body.bn .rib{background:linear-gradient(180deg,#f0f0f0,#cfcfcf 50%,#a9a9a9);box-shadow:0 4px 0 rgba(0,0,0,.35);color:#0d0d0d}
+body.bn .premio{color:#1c1c1c;text-shadow:none}
+body.bn .name,body.bn .pre,body.bn .por,body.bn .fb{color:#111}
+body.bn .emb,body.bn #seal{filter:grayscale(1) contrast(1.2)}
+body.bn .ln{background:linear-gradient(90deg,transparent,#333)}
+body.bn .nl{background:linear-gradient(90deg,transparent,#333 6%,#333 100%)}
+</style></head><body>
+<div class="wrap"><div class="stage">
+  <img class="emb" src="../assets/logo-boleta.png" alt="Hoopz">
+  <div class="ln" style="left:430px;width:210px;top:104px"></div>
+  <div class="ln" style="left:896px;width:210px;top:104px;transform:scaleX(-1)"></div>
+  <div class="abs brand">Hoopz · Academia de Baloncesto</div>
+  <h1 class="abs">CERTIFICADO</h1>
+  <div class="ln" style="left:350px;width:96px;top:373px"></div>
+  <div class="ln" style="left:1090px;width:110px;top:373px;transform:scaleX(-1)"></div>
+  <div class="rib">de Reconocimiento</div>
+  <div class="abs pre">Otorgado a:</div>
+  <div class="name" id="nombre">Nombre del jugador</div>
+  <div class="nl"></div>
+  <div class="abs por" id="por">por haber sido elegido como</div>
+  <div class="abs premio"><span id="premio">Jugador Más Valioso (MVP)</span></div>
+  <div class="abs cat">CATEGORÍA <b id="cat">U12</b></div>
+
+  <div class="sl" style="left:156px;width:384px"></div>
+  <div class="sl" style="left:995px;width:384px"></div>
+  <div class="abs sg" style="left:156px"><span id="firma1">&nbsp;</span><small id="cargo1">Dirección</small></div>
+  <div class="abs sg" style="left:995px"><span id="firma2">&nbsp;</span><small id="cargo2">Coordinación del torneo</small></div>
+  <div class="fb" id="meta">Colegio Del Valle · 11 de diciembre de 2026</div>
+  <svg id="seal" width="210" height="240" viewBox="-75 -66 150 172"></svg>
+</div></div>
+<script>
+const q=new URLSearchParams(location.search), $=i=>document.getElementById(i);
+if((q.get('tema')||'').startsWith('bn')||['gris','ahorro'].includes(q.get('tema')))document.body.classList.add('bn');
+if(q.get('tema')==='ahorro')document.body.classList.add('ahorro');
+const P={disciplina:['Jugador Más Disciplinado','Jugadora Más Disciplinada'],
+ mvp:['Jugador Más Valioso (MVP)','Jugadora Más Valiosa (MVP)'],
+ triples:['Mejor Tirador de Triples','Mejor Tiradora de Triples'],
+ anotador:['Máximo Anotador','Máxima Anotadora']};
+const g=(q.get('genero')||'m').toLowerCase().startsWith('f')?1:0, k=q.get('premio')||'mvp';
+$('premio').textContent=(P[k]||[k,k])[g];
+$('por').textContent='por haber sido '+(g?'elegida':'elegido')+' como';
+$('nombre').textContent=g?'Nombre de la jugadora':'Nombre del jugador';
+['nombre','cat','firma1','cargo1','firma2','cargo2'].forEach(x=>{if(q.has(x))$(x).innerHTML=q.get(x)||'&nbsp;'});
+if(q.has('lugar')||q.has('fecha'))$('meta').innerHTML=[q.get('lugar'),q.get('fecha')].filter(Boolean).join(' · ');
+document.fonts.ready.then(()=>{const p=$('premio'),b=p.parentElement;let f=52;b.style.fontSize=f+'px';while(p.offsetWidth>900&&f>30){f-=2;b.style.fontSize=f+'px'}});
+(()=>{let pts=[];for(let i=0;i<64;i++){const a=i*Math.PI*2/64,r=i%2?56:60;pts.push((Math.cos(a)*r).toFixed(2)+','+(Math.sin(a)*r).toFixed(2))}
+$('seal').innerHTML=`<defs><radialGradient id="gg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#efd98c"/><stop offset=".55" stop-color="#c9a74d"/><stop offset="1" stop-color="#8a6a1a"/></radialGradient>
+<path id="cir" d="M-37 0A37 37 0 1 1 37 0A37 37 0 1 1 -37 0"/></defs>
+<path d="M-26 40L-42 100L-24 90L-13 104L-6 46Z" fill="#14110a"/><path d="M26 40L42 100L24 90L13 104L6 46Z" fill="#14110a"/>
+<path d="M-26 40L-42 100L-35 96L-18 44Z" fill="#c9a74d"/><path d="M26 40L42 100L35 96L18 44Z" fill="#c9a74d"/>
+<polygon points="${pts.join(' ')}" fill="url(#gg)"/>
+<circle r="51" fill="#14110a"/><circle r="51" fill="none" stroke="#e4c765" stroke-width="1.6"/><circle r="26" fill="none" stroke="#c9a74d" stroke-width="1" opacity=".7"/>
+<text font-family="Inter" font-weight="700" font-size="6.6" letter-spacing="1.9" fill="#e4c765"><textPath href="#cir">HOOPZ ACADEMIA · TORNEO INTERNO 2026 ·</textPath></text>
+<g fill="none" stroke="#e4c765" stroke-width="1.8"><circle r="19"/><path d="M-19 0H19M0 -19V19"/><path d="M-13.5 -13.5Q-4 0 -13.5 13.5M13.5 -13.5Q4 0 13.5 13.5"/></g>`})();
+</script></body></html>

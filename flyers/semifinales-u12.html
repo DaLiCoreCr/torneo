@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Flyer Semifinales U12</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold2:#f1d37a;--bg:#0a0a0a;--line:#2a2a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:var(--bg);font-family:'Inter',sans-serif;color:#f5f5f5;overflow:hidden}
+.f{position:relative;width:1080px;height:1350px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(../assets/bg-hoop.jpg) center/cover;opacity:.5}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 24%,rgba(201,168,76,.3),transparent 55%),linear-gradient(180deg,rgba(10,10,10,.5),rgba(10,10,10,.85) 50%,#0a0a0a)}
+.bar{position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(115deg,var(--gold) 0 40px,#0a0a0a 40px 60px)}
+.top{top:0}.bot{bottom:0}
+.in{position:relative;padding:40px 56px 44px;height:100%;display:flex;flex-direction:column;align-items:center}
+.brand{mix-blend-mode:screen}
+.kick{font-family:'Bebas Neue';font-size:56px;letter-spacing:.14em;text-shadow:0 3px 12px #000}
+h1{font-family:'Bebas Neue';font-weight:400;line-height:.86;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#8f7326);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(201,168,76,.35))}
+.pill{display:flex;align-items:center;gap:16px;font-family:'Bebas Neue';letter-spacing:.1em}
+.pill b{background:var(--gold);color:#0a0a0a;padding:2px 26px 0;border-radius:8px;font-weight:400;box-shadow:0 0 30px rgba(201,168,76,.55)}
+.day{display:flex;align-items:center;gap:18px;width:100%}
+.day i{flex:1;height:3px;background:linear-gradient(90deg,transparent,var(--gold))}
+.day i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.day span{font-family:'Bebas Neue';letter-spacing:.06em;white-space:nowrap}
+.day em{font-style:normal;color:var(--gold)}
+.g{display:flex;align-items:center;background:rgba(28,28,28,.94);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);position:relative;overflow:hidden;width:100%}
+.g:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--gold)}
+.tm{flex:1;display:flex;align-items:center;font-family:'Bebas Neue';letter-spacing:.04em}
+.tm.r{flex-direction:row-reverse}
+.bd{flex:none;border-radius:50%;display:grid;place-items:center;font-family:'Bebas Neue';border:5px solid var(--c);background:color-mix(in srgb,var(--c) 22%,#111);box-shadow:0 0 20px color-mix(in srgb,var(--c) 55%,transparent)}
+.mid{flex:none;text-align:center}
+.mid small{display:block;font-weight:700;letter-spacing:.18em;color:#9a9a9a;text-transform:uppercase}
+.mid .vs{font-family:'Bebas Neue';color:var(--gold);line-height:1}
+.mid .h{display:inline-block;background:rgba(201,168,76,.2);border:1px solid var(--gold);color:var(--gold2);font-weight:800;border-radius:6px}
+.foot{font-size:22px;letter-spacing:.2em;font-weight:700;color:#9a9a9a;text-transform:uppercase}
+.foot b{color:var(--gold)}
+
+.brand{height:190px}
+.kick{margin-top:14px}
+h1{font-size:222px;margin-top:2px}
+.pill{margin-top:18px;font-size:66px}
+.day{margin-top:46px}.day span{font-size:80px}
+.games{display:grid;gap:22px;width:100%;margin-top:22px}
+.g{padding:26px 30px}
+.tm{gap:22px;font-size:66px}
+.bd{width:104px;height:104px;font-size:42px}
+.mid{width:240px}.mid small{font-size:19px}.mid .vs{font-size:56px}.mid .h{font-size:36px;padding:4px 18px}
+.foot{margin-top:auto}
+</style></head><body>
+<div class="f"><div class="bg"></div><div class="shade"></div><div class="bar top"></div><div class="bar bot"></div>
+<div class="in">
+  <img class="brand" src="hoopz-academia.png" alt="Hoopz Academia de Baloncesto">
+  <div class="kick">¡COMIENZAN LAS!</div>
+  <h1>SEMIFINALES</h1>
+  <div class="pill"><b>U12</b> A UN PASO DE LA FINAL</div>
+  <div class="day"><i></i><span>JUEVES <em>3 DIC</em></span><i></i></div>
+  <div class="games">
+    <div class="g"><div class="tm"><div class="bd" style="--c:#fb8c00">TN</div>NEMO</div>
+      <div class="mid"><small>Semifinal 1</small><div class="vs">VS</div><span class="h">6:30 PM</span></div>
+      <div class="tm r"><div class="bd" style="--c:#8d6e63">TW</div>WOODY</div></div>
+    <div class="g"><div class="tm"><div class="bd" style="--c:#e53935">TM</div>MICKEY</div>
+      <div class="mid"><small>Semifinal 2</small><div class="vs">VS</div><span class="h">7:30 PM</span></div>
+      <div class="tm r"><div class="bd" style="--c:#00acc1">TO</div>OLAF</div></div>
+  </div>
+  <div class="foot">Ven a alentar · <b>Sigue el marcador en vivo</b></div>
+</div></div></body></html>
