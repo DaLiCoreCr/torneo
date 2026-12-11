@@ -62,7 +62,7 @@
     document.body.insertAdjacentHTML('beforeend',
       `<footer class="foot"><div class="wrap">
          <span>${esc(S.config.name)} · Hoopz Academia de Baloncesto · <a href="tv.html">Marcador TV</a> · <a href="hoopzlive.html">Hoopz Live</a> · <a href="reglamento.html">Reglamento</a> ·<a href="salon.html?tv=1">Salón de la fama TV</a> · <a href="#" id="install" hidden>📲 Instalar app</a></span>
-         <span class="staff">Staff: <a href="mesa.html">Mesa de anotación</a> · <a href="captura.html">Captura final</a> · <a href="sorteo.html">Sorteo</a> · <a href="presentacion.html">Presentación</a> · <a href="presentacion-llaves.html">Presentación de semifinales</a> · <a href="podio.html">Podio</a> · <a href="admin.html">Administración</a></span>
+         <span class="staff">Staff: <a href="mesa.html">Mesa de anotación</a> · <a href="captura.html">Captura final</a> · <a href="sorteo.html">Sorteo</a> · <a href="presentacion.html">Presentación</a> · <a href="presentacion-llaves.html">Presentación de semifinales</a> · <a href="admin.html">Administración</a></span>
        </div></footer>`);
     if (T.offline) document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="wrap"><div class="empty" style="margin-top:16px;border-color:var(--live);color:var(--live)">No se pudo conectar con la base de datos. Revisa tu conexión y recarga la página.</div></div>');
     renderTicker();
@@ -433,7 +433,7 @@
     const finalCard = fin ? gameCard(fin) : ph('Final', direct ? seed(1) : 'Ganador semifinal 1', direct ? seed(2) : 'Ganador semifinal 2', bd.final);
     const thirdCard = third ? gameCard(third) : wantsThird ? ph('Tercer lugar', 'Semifinalista 1', 'Semifinalista 2', bd.third) : '';
     const champId = fin ? T.gameWinner(fin) : null;
-    const champ = champId ? `<div class="bk-champ">🏆 Campeón: <b>${esc(team(S, champId).name)}</b> · <a href="podio.html?cat=${esc(cat)}" style="color:var(--gold)">Ver podio →</a></div>` : '';
+    const champ = champId ? `<div class="bk-champ">🏆 Campeón: <b>${esc(team(S, champId).name)}</b> · <a href="podio.html?clean=1&cat=${esc(cat)}" style="color:var(--gold)">Ver podio →</a></div>` : '';
     return `${champ}<div class="bracket ${semis.length ? '' : 'one'}">
       ${semis.length ? `<div class="bk-col"><h3 class="bk-h">Semifinales</h3>${semis.join('')}</div>` : ''}
       <div class="bk-col"><h3 class="bk-h">Final</h3>${finalCard}${thirdCard ? `<h3 class="bk-h" style="margin-top:8px">Tercer lugar</h3>${thirdCard}` : ''}</div></div>

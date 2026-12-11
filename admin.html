@@ -201,7 +201,7 @@ function podioView(S) {
   return `${catBar(S)}
     <div class="card" style="margin:12px 0"><h3 class="gold" style="font-size:22px">Pantalla de podio</h3>
       <p class="muted">Esta es una <b>muestra</b> con datos de ejemplo (usa los equipos de la categoría y sus logos). La pantalla real se llena sola con los resultados cuando termina la final y el partido por el tercer lugar: no hay que cambiar nada.</p>
-      <div class="row"><a class="btn gold" href="podio.html?demo=1&cat=${esc(cat)}" target="_blank">Abrir la muestra en pantalla grande ↗</a><a class="btn" href="podio.html?cat=${esc(cat)}" target="_blank">Abrir el podio real ↗</a></div></div>
+      <div class="row"><a class="btn gold" href="podio.html?demo=1&cat=${esc(cat)}" target="_blank">Abrir la muestra en pantalla grande ↗</a><a class="btn" href="podio.html?clean=1&cat=${esc(cat)}" target="_blank">Abrir el podio real (pantalla limpia) ↗</a></div></div>
     <iframe title="Muestra del podio" src="podio.html?demo=1&cat=${esc(cat)}" style="width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r);background:#0a0a0a"></iframe>`;
 }
 

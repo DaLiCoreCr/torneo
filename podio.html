@@ -23,6 +23,8 @@
   .pd-head h1 { font-size: clamp(44px, 7.5vw, 104px); line-height: .88; letter-spacing: .05em; }
   .pd-head h1 b { color: var(--gold); font-weight: 400; margin-left: .12em; }
   .pd-rule { height: 2px; margin: 14px 0 0; background: linear-gradient(90deg, var(--gold), rgba(201, 168, 76, .25) 45%, transparent); }
+  .pd-head .btn, .pd-head .pill { font-size: 11px !important; padding: 4px 10px !important; min-height: 0 !important; line-height: 1.3 !important; }
+  .pd-start .btn { font-size: 12px !important; padding: 6px 14px !important; min-height: 0 !important; }
   .pd-start { margin: 18px 0 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
   .pd-stage { position: relative; margin-top: 4px; padding-top: 10px; isolation: isolate; }
@@ -75,8 +77,8 @@
   .pd-champ b { font: 400 clamp(26px, 4vw, 54px)/1 'Bebas Neue', sans-serif; letter-spacing: .05em; font-weight: 400; }
   @keyframes pdslide { from { opacity: 0; transform: translateX(-40px); } }
   /* pantalla limpia (?clean=1): sin cabecera ni menús, el podio centrado y un botón pequeño al costado */
-  body.clean .top, body.clean .ticker, body.clean .foot { display: none; }
-  body.clean main { display: grid; align-content: center; min-height: 100vh; }
+  body.clean .ticker, body.clean .foot { display: none; }
+  body.clean main { display: grid; align-content: center; min-height: calc(100vh - 80px); }
   body.clean .pd-stage { margin-top: 0; }
   body.clean .pd .who { opacity: 1; transform: none; transition: none; animation: pdin .9s cubic-bezier(.2, 1.2, .4, 1) both; }
   body.clean .pd.third .who { animation-delay: .2s; }
@@ -168,8 +170,14 @@ function render() {
   const catName = UI.catName(S, cat);
   const head = `<div class="pd-head"><div><div class="pd-eyebrow">Premiación del torneo</div><h1>Podio<b>${esc(catName)}</b></h1></div>
     <div class="row">${S.config.categories.length > 1 ? `<div class="pills" style="margin:0">${S.config.categories.map(c => `<button class="pill ${c.id === cat ? 'on' : ''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>` : ''}
-      ${demo ? `<a class="btn sm ghost" href="podio.html?cat=${esc(cat)}">Ver podio real</a>` : `<a class="btn sm ghost" href="podio.html?demo=1&cat=${esc(cat)}">Ver muestra</a>`}<a class="btn sm ghost" href="llaves.html">← Semifinales</a><button class="btn sm ghost" id="fs">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button></div></div><div class="pd-rule"></div>`;
+      ${demo ? `<a class="btn sm ghost" href="podio.html?cat=${esc(cat)}">Ver podio real</a>` : ''}<button class="btn sm ghost" id="fs">${document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'}</button></div></div><div class="pd-rule"></div>`;
   const banner = demo ? '<div class="chip soft" style="display:inline-block;margin-top:10px;font-size:14px;padding:6px 12px">MUESTRA · datos de ejemplo (equipos de la categoría)</div>' : '';
+  if (!p.champ && clean) { // pantalla limpia sin resultados todavía: solo las columnas vacías y el logo de Hoopz (sin títulos ni mensajes)
+    const html = `<div class="pd-stage" id="stage">${podiumHtml(p, { first: false, second: false, third: false })}</div>`;
+    if (html !== lastClean) { lastClean = html; app.innerHTML = html; }
+    UI.fitTV();
+    return;
+  }
   if (!p.champ) {
     app.innerHTML = head + `<div class="empty" style="margin-top:20px">${p.has ? 'La final aún no termina.' : 'Todavía no hay final.'} El podio estará disponible cuando se juegue la final${p.note ? ' (' + esc(p.note.toLowerCase()) + ')' : ''}.</div>`;
     return;
