@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final · Presentación de finalistas · Hoopz</title>
+<meta name="theme-color" content="#000000">
+<style>
+@font-face { font-family: 'Bebas Neue'; src: url(assets/fonts/bebas.ttf) format('truetype'); font-display: block; }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url(assets/fonts/inter-500.ttf) format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url(assets/fonts/inter-700.ttf) format('truetype'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; cursor: none; }
+body.show-cursor { cursor: default; }
+:root { --gold: #e0b94f; --tc: #c9a84c; }
+
+/* El escenario es siempre 1920x1080 y se escala para llenar la pantalla (misma imagen en cualquier monitor) */
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #05060a; color: #fff; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; perspective: 1800px; }
+.bebas { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; }
+
+/* ---------- Arena ---------- */
+#arena { position: absolute; inset: 0; transition: background 1.2s; background:
+  radial-gradient(ellipse 60% 55% at 50% 42%, color-mix(in srgb, var(--tc) 38%, transparent), transparent 70%),
+  radial-gradient(ellipse 120% 80% at 50% 120%, color-mix(in srgb, var(--tc) 30%, #000) 0%, transparent 60%),
+  linear-gradient(#020306, #080b14 55%, #05060a); }
+#arena::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(to top, rgba(255,255,255,.07), transparent); }
+.beam { position: absolute; top: -120px; width: 620px; height: 1500px; transform-origin: 50% 0; background: linear-gradient(to bottom, rgba(255,255,255,.34), rgba(255,255,255,.06) 70%, transparent); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); mix-blend-mode: screen; filter: blur(10px); opacity: .55; }
+.beam.b1 { left: 40px; animation: sway1 9s ease-in-out infinite alternate; }
+.beam.b2 { right: 40px; animation: sway2 11s ease-in-out infinite alternate; }
+.beam.b3 { left: 650px; width: 620px; opacity: .22; animation: sway1 13s ease-in-out infinite alternate-reverse; }
+@keyframes sway1 { from { transform: rotate(-16deg); } to { transform: rotate(10deg); } }
+@keyframes sway2 { from { transform: rotate(16deg); } to { transform: rotate(-10deg); } }
+#embers { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; }
+.vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 90% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.75)); }
+.frame { position: absolute; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .8; }
+.frame.t { top: 0; } .frame.b { bottom: 0; }
+
+/* ---------- Capa de equipo (logo que gira) ---------- */
+#teamLogo { position: absolute; left: 50%; top: 470px; width: 700px; height: 700px; margin: -350px 0 0 -350px; pointer-events: none; opacity: 0; transition: opacity .6s; }
+#teamLogo.gone { opacity: 0; }
+#teamLogo .fly { position: absolute; inset: 0; opacity: .2; transform: scale(.9); filter: blur(1px); }
+#teamLogo .spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: spinBg 16s linear infinite; }
+#teamLogo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 60px color-mix(in srgb, var(--tc) 70%, transparent)); }
+#teamLogo.bg { opacity: 1; }
+#teamLogo.enter { opacity: 1; }
+#teamLogo.enter .fly { animation: logoIn 5.2s cubic-bezier(.3,.1,.2,1) forwards; }
+#teamLogo.enter .spin { animation: spinIn 3.9s cubic-bezier(.25,.5,.35,1) forwards, spinBg 16s linear 3.9s infinite; }
+@keyframes logoIn {
+  0%   { transform: scale(.02) translateY(-8%); opacity: 0; filter: blur(14px); }
+  34%  { transform: scale(1); opacity: 1; filter: blur(0); }
+  72%  { transform: scale(1.06); opacity: 1; filter: blur(0); }
+  100% { transform: scale(.9); opacity: .2; filter: blur(1px); }
+}
+@keyframes spinIn { from { transform: rotateY(0); } to { transform: rotateY(1440deg); } }
+@keyframes spinBg { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+
+/* ---------- Diapositivas ---------- */
+.slide { position: absolute; inset: 0; }
+.slide.out { animation: slideOut .45s ease-in forwards; }
+@keyframes slideOut { to { opacity: 0; transform: translateY(-30px) scale(.98); } }
+
+/* Título (logo de la academia) */
+.title .logo { position: absolute; left: 50%; top: 56px; width: 470px; margin-left: -235px; filter: drop-shadow(0 0 50px rgba(224,185,79,.55)); animation: tLogo 1.6s cubic-bezier(.2,.9,.2,1) both, float 6s ease-in-out 1.6s infinite; }
+@keyframes tLogo { from { opacity: 0; transform: scale(.3) rotateY(-180deg); } to { opacity: 1; transform: none; } }
+@keyframes float { 50% { transform: translateY(-12px); } }
+.title .l1 { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font-size: 84px; letter-spacing: .28em; padding-left: .28em; color: #fff; animation: rise .9s .9s both; }
+.title .l2 { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 330px; line-height: 1; letter-spacing: .06em; background: linear-gradient(#fff7d6, #e0b94f 45%, #9b7424); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 12px 30px rgba(0,0,0,.7)); animation: slam 1s 1.5s cubic-bezier(.2,1.4,.3,1) both; }
+.title .l3 { position: absolute; left: 0; right: 0; top: 830px; text-align: center; font-size: 130px; letter-spacing: .2em; padding-left: .2em; animation: rise .9s 2.2s both; }
+.title .l3 span { color: var(--gold); }
+.title .bar { position: absolute; left: 50%; top: 975px; height: 6px; width: 0; margin-left: 0; background: var(--gold); animation: grow 1.2s 2.6s forwards; transform: translateX(-50%); box-shadow: 0 0 24px var(--gold); }
+@keyframes grow { to { width: 900px; } }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); letter-spacing: .6em; } to { opacity: 1; transform: none; } }
+@keyframes slam { from { opacity: 0; transform: scale(2.6); } to { opacity: 1; transform: none; } }
+
+/* Presentación del equipo: nombre + destello al llegar el logo */
+.team .flash { position: absolute; left: 50%; top: 470px; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, color-mix(in srgb, var(--tc) 70%, #fff) 25%, transparent 62%); opacity: 0; animation: flash 1s 1.55s ease-out; }
+.team .ring { position: absolute; left: 50%; top: 470px; width: 600px; height: 600px; margin: -300px 0 0 -300px; border-radius: 50%; border: 8px solid #fff; opacity: 0; animation: ring 1.2s 1.7s ease-out; }
+@keyframes flash { 0% { opacity: 0; transform: scale(.3); } 15% { opacity: .95; } 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes ring { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.6); } }
+.team .tn { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 190px; line-height: 1; letter-spacing: .05em; text-shadow: 0 8px 40px rgba(0,0,0,.8), 0 0 60px color-mix(in srgb, var(--tc) 80%, transparent); opacity: 0; animation: tn 3.2s 1.8s ease both; }
+@keyframes tn { 0% { opacity: 0; transform: scale(1.6); letter-spacing: .3em; } 14% { opacity: 1; transform: none; letter-spacing: .05em; } 82% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
+
+/* Jugador */
+.player { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.player .tag { font-size: 54px; letter-spacing: .5em; padding-left: .5em; color: var(--gold); margin-bottom: 26px; text-shadow: 0 3px 12px rgba(0,0,0,.8); animation: rise .7s .15s both; }
+.player .row { display: flex; align-items: stretch; transform: skewX(-12deg); filter: drop-shadow(0 34px 40px rgba(0,0,0,.65)); animation: plIn .65s cubic-bezier(.15,.9,.2,1) both; }
+@keyframes plIn { from { opacity: 0; transform: translateX(-70%) skewX(-12deg); } to { opacity: 1; transform: translateX(0) skewX(-12deg); } }
+.player .cap { width: 230px; background: #000; display: grid; place-items: center; position: relative; box-shadow: inset -6px 0 0 #fff; }
+.player .cap b { transform: skewX(12deg); font: 400 250px/1 'Bebas Neue', Impact, sans-serif; color: #fff; margin-top: 8px; animation: pop .55s .55s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes pop { from { opacity: 0; transform: skewX(12deg) scale(0); } to { opacity: 1; transform: skewX(12deg) scale(1); } }
+.player .nm { position: relative; overflow: hidden; padding: 38px 96px 46px 84px; background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 62%, #000), var(--tc) 55%, color-mix(in srgb, var(--tc) 82%, #fff)); border-bottom: 10px solid rgba(0,0,0,.45); }
+.player .nm::after { content: ''; position: absolute; top: 0; bottom: 0; width: 220px; left: -300px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation: shine 1s .7s ease-out forwards; }
+@keyframes shine { to { left: 130%; } }
+.player .nm > div { transform: skewX(12deg); text-align: center; white-space: nowrap; }
+.player .fn { font-size: 78px; line-height: 1; letter-spacing: .22em; padding-left: .22em; color: rgba(255,255,255,.92); text-shadow: 0 3px 0 rgba(0,0,0,.35); margin-top: 6px; animation: rise .6s .55s both; }
+.player .ln { line-height: .95; font-size: 230px; letter-spacing: .03em; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.35); margin-top: 0; animation: lnIn .6s .3s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes lnIn { from { opacity: 0; letter-spacing: .3em; } to { opacity: 1; letter-spacing: .03em; } }
+.player.isCap .tag { color: #fff; }
+
+/* Coaches */
+.coaches .hd { position: absolute; left: 0; right: 0; top: 86px; text-align: center; font-size: 150px; line-height: 1; letter-spacing: .25em; padding-left: .25em; text-shadow: 0 6px 30px rgba(0,0,0,.8); animation: rise .8s both; }
+.coaches .hd::after { content: ''; display: block; margin: 12px auto 0; height: 7px; width: 0; background: var(--tc); box-shadow: 0 0 26px var(--tc); animation: grow2 .8s .5s forwards; }
+@keyframes grow2 { to { width: 560px; } }
+.coaches .list { position: absolute; left: 0; right: 0; top: 330px; display: grid; justify-content: center; gap: 22px 90px; grid-auto-flow: column; }
+.coaches .it { transform: skewX(-12deg); background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 62%, #000), var(--tc) 60%, color-mix(in srgb, var(--tc) 82%, #fff)); border-bottom: 8px solid rgba(0,0,0,.45); filter: drop-shadow(0 18px 24px rgba(0,0,0,.55)); animation: itIn .6s cubic-bezier(.15,.9,.2,1) both; min-width: 760px; }
+.coaches .it > div { transform: skewX(12deg); padding: 18px 56px 22px; font-size: 92px; line-height: 1.05; letter-spacing: .04em; text-shadow: 0 4px 0 rgba(0,0,0,.35); white-space: nowrap; text-align: center; }
+.coaches .it.one { min-width: 1000px; } .coaches .it.one > div { font-size: 130px; padding: 30px 60px 36px; }
+@keyframes itIn { from { opacity: 0; transform: translateX(-60px) skewX(-12deg); } to { opacity: 1; transform: translateX(0) skewX(-12deg); } }
+.coaches.few .list { top: 380px; gap: 34px; }
+.coaches.few .it > div { font-size: 112px; }
+
+/* Frente a frente */
+.vs .side { position: absolute; top: 190px; width: 620px; text-align: center; }
+.vs .side img { width: 520px; height: 520px; object-fit: contain; filter: drop-shadow(0 0 55px color-mix(in srgb, var(--c) 80%, transparent)); }
+.vs .side .n { font-size: 110px; line-height: 1; letter-spacing: .04em; margin-top: 14px; text-shadow: 0 6px 24px rgba(0,0,0,.8); }
+.vs .s0 { left: 110px; animation: fromL 1.2s cubic-bezier(.15,.9,.2,1) both; }
+.vs .s1 { right: 110px; animation: fromR 1.2s .25s cubic-bezier(.15,.9,.2,1) both; }
+@keyframes fromL { from { opacity: 0; transform: translateX(-700px) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes fromR { from { opacity: 0; transform: translateX(700px) rotate(20deg); } to { opacity: 1; transform: none; } }
+.vs .v { position: absolute; left: 0; right: 0; top: 280px; text-align: center; font-size: 330px; line-height: 1; color: var(--gold); text-shadow: 0 0 60px rgba(224,185,79,.8), 0 10px 0 rgba(0,0,0,.5); animation: slam .8s 1.2s cubic-bezier(.2,1.4,.3,1) both; }
+.vs .f { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 96px; letter-spacing: .3em; padding-left: .3em; animation: rise .8s 1.8s both; }
+.vs .f span { color: var(--gold); }
+
+/* Cierre */
+.end .logo { position: absolute; left: 50%; top: 150px; width: 720px; margin-left: -360px; filter: drop-shadow(0 0 70px rgba(224,185,79,.6)); animation: tLogo 1.6s cubic-bezier(.2,.9,.2,1) both, float 6s ease-in-out 1.6s infinite; }
+.end .t { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 120px; letter-spacing: .12em; animation: rise 1s 1.2s both; }
+.end .t span { color: var(--gold); }
+
+/* ---------- Barra inferior estilo transmisión ---------- */
+#lower { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; display: flex; align-items: center; justify-content: space-between; padding: 0 70px; background: linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.55) 70%, transparent); transform: translateY(0); transition: transform .6s, opacity .6s; }
+#lower.hide { transform: translateY(130px); opacity: 0; }
+#lower::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, transparent, var(--tc) 20%, var(--tc) 80%, transparent); }
+#lower .a, #lower .c { display: flex; align-items: center; gap: 22px; }
+#lower .a img { height: 74px; }
+#lower .a .x { font-size: 40px; letter-spacing: .12em; line-height: 1; } #lower .a .x small { display: block; font: 500 20px Inter, sans-serif; letter-spacing: .1em; color: var(--gold); margin-top: 4px; }
+#lower .b { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+#lower .b .fc { font-size: 50px; letter-spacing: .25em; padding-left: .25em; color: var(--gold); line-height: 1; }
+#lower .pips { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+#lower .pips i { width: 26px; height: 8px; background: rgba(255,255,255,.22); transform: skewX(-20deg); transition: background .4s; }
+#lower .pips i.on { background: var(--tc); box-shadow: 0 0 10px var(--tc); }
+#lower .c .tt { font-size: 62px; letter-spacing: .06em; line-height: 1; }
+#lower .c img { height: 82px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--tc) 80%, transparent)); }
+
+#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .5s; z-index: 50; }
+#black.on { opacity: 1; }
+#hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 99; font: 500 14px Inter, sans-serif; color: #ddd; background: rgba(0,0,0,.7); padding: 8px 16px; border: 1px solid #444; border-radius: 6px; transition: opacity .5s; pointer-events: none; }
+#hint.hide { opacity: 0; }
+#nolink { position: fixed; top: 10px; right: 10px; z-index: 99; font: 500 13px Inter, sans-serif; color: #fff; background: rgba(160,30,30,.85); padding: 6px 12px; border-radius: 6px; display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="arena"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div></div>
+  <canvas id="embers" width="1920" height="1080"></canvas>
+  <div id="teamLogo"><div class="fly"><div class="spin"><img alt=""></div></div></div>
+  <div id="fg"></div>
+  <div id="lower" class="hide"></div>
+  <div class="vig"></div><div class="frame t"></div><div class="frame b"></div>
+  <div id="black"></div>
+</div>
+<div id="hint">Haz clic para pantalla completa</div>
+<div id="nolink">Sin conexión con el control</div>
+<script src="js/final-datos.js"></script>
+<script src="js/final-steps.js"></script>
+<script>
+(function () {
+  const { steps, data, KEY, CH } = FinalShow;
+  const preview = new URLSearchParams(location.search).get('preview') === '1';
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), fg = $('fg'), lower = $('lower'), tl = $('teamLogo'), hint = $('hint');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const GOLD = '#e0b94f';
+
+  /* ----- escala 1920x1080 -> ventana ----- */
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s}) translate(-50%, -50%)`;
+    stage.style.transformOrigin = '0 0';
+    stage.style.left = '50%'; stage.style.top = '50%';
+    /* translate(-50%,-50%) con origin 0 0 se aplica antes del scale: centramos con medidas reales */
+    stage.style.transform = `translate(${-960 * s}px, ${-540 * s}px) scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  /* ----- partículas (brasas/polvo de luz) ----- */
+  const cv = $('embers'), cx = cv.getContext('2d');
+  const P = Array.from({ length: 70 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: 1 + Math.random() * 3.2, v: 18 + Math.random() * 46, a: .2 + Math.random() * .6, d: Math.random() * 6 }));
+  let tint = '255,255,255', last = performance.now();
+  function frame(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    cx.clearRect(0, 0, 1920, 1080);
+    for (const p of P) {
+      p.y -= p.v * dt; p.x += Math.sin(t / 1400 + p.d) * 8 * dt;
+      if (p.y < -10) { p.y = 1090; p.x = Math.random() * 1920; }
+      cx.beginPath(); cx.fillStyle = `rgba(${tint},${p.a * (.6 + .4 * Math.sin(t / 700 + p.d))})`;
+      cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function hexRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return '224,185,79'; const n = parseInt(m[1], 16); return [n >> 16, n >> 8 & 255, n & 255].join(','); }
+  function theme(color) { stage.style.setProperty('--tc', color || GOLD); tint = hexRgb(color || GOLD); }
+
+  /* ajusta el tamaño de la letra para que el nombre nunca se salga de la pantalla */
+  function shrink(el, maxW) {
+    let fs = parseFloat(getComputedStyle(el).fontSize), guard = 40;
+    el.style.display = 'table'; el.style.margin = '0 auto';
+    while (el.scrollWidth > maxW && fs > 40 && guard--) { fs *= .93; el.style.fontSize = fs + 'px'; }
+  }
+
+  /* ----- render ----- */
+  let curIdx = -1, curN = -1, curTeam = null;
+  const LOGO = 'assets/logo-boleta.png';
+
+  function setBarFor(s) {
+    if (!s.t) { lower.classList.add('hide'); return; }
+    const pips = s.k === 'player' ? '<div class="pips">' + Array.from({ length: s.n }, (_, i) => `<i class="${i <= s.pi ? 'on' : ''}"></i>`).join('') + '</div>' : '';
+    lower.innerHTML = `<div class="a"><img src="${LOGO}" alt=""><div class="bebas x">Hoopz Torneo Interno<small>${esc(s.c.name)} · FINAL</small></div></div>
+      <div class="b"><div class="bebas fc">Final ${esc(s.c.name)}</div>${pips}</div>
+      <div class="c"><div class="bebas tt">${esc(s.t.name)}</div><img src="${esc(s.t.logo)}" alt=""></div>`;
+    lower.classList.remove('hide');
+  }
+
+  function slideHTML(s) {
+    switch (s.k) {
+      case 'title': return `<div class="slide title"><img class="logo" src="${LOGO}" alt="Hoopz">
+        <div class="bebas l1">Hoopz · ${esc(data.title.replace(/^torneo interno hoopz$/i, 'Torneo Interno'))}</div>
+        <div class="bebas l2">Final</div>
+        <div class="bebas l3">Categoría <span>${esc(s.c.name)}</span></div><div class="bar"></div></div>`;
+      case 'team': return `<div class="slide team"><div class="flash"></div><div class="ring"></div><div class="bebas tn">${esc(s.t.name)}</div></div>`;
+      case 'player': {
+        /* el NOMBRE va grande y el apellido pequeño debajo (si no hay apellido, solo se ve el nombre grande) */
+        const parts = s.p.name.trim().split(/\s+/), nombre = parts.shift(), apellido = parts.join(' ');
+        return `<div class="slide player${s.p.cap ? ' isCap' : ''}"><div class="bebas tag">${s.p.cap ? 'Capitán' : 'Jugador'}</div>
+          <div class="row">${s.p.cap ? '<div class="cap"><b>C</b></div>' : ''}<div class="nm"><div><div class="bebas ln">${esc(nombre)}</div>${apellido ? `<div class="bebas fn">${esc(apellido)}</div>` : ''}</div></div></div></div>`;
+      }
+      case 'coaches': {
+        const n = s.t.coaches.length;
+        const cols = n > 3 ? 2 : 1, rows = Math.ceil(n / cols);
+        return `<div class="slide coaches${n <= 3 ? ' few' : ''}"><div class="bebas hd">${n === 1 ? 'Coach' : 'Coaches'}</div>
+          <div class="list" style="grid-template-rows:repeat(${rows},auto)">${s.t.coaches.map((c, i) => `<div class="it${n === 1 ? ' one' : ''}" style="animation-delay:${(.5 + i * .22).toFixed(2)}s"><div class="bebas">${esc(c)}</div></div>`).join('')}</div></div>`;
+      }
+      case 'vs': return `<div class="slide vs">${s.c.teams.map((t, i) => `<div class="side s${i}" style="--c:${esc(t.color)}"><img src="${esc(t.logo)}" alt=""><div class="bebas n">${esc(t.name)}</div></div>`).join('')}
+        <div class="bebas v">VS</div><div class="bebas f">Final · <span>${esc(s.c.name)}</span></div></div>`;
+      default: return `<div class="slide end"><img class="logo" src="${LOGO}" alt="Hoopz"><div class="bebas t">¡Mucha suerte a los <span>finalistas</span>!</div></div>`;
+    }
+  }
+
+  function render(idx, n) {
+    const s = steps[idx]; if (!s) return;
+    const sameTeam = s.t && curTeam === s.t.id;
+    /* colores del escenario */
+    theme(s.t ? s.t.color : GOLD);
+
+    /* logo del equipo: entra con la animación solo en el paso "team"; en otros pasos queda de fondo */
+    if (s.t) {
+      if (!sameTeam || s.k === 'team') {
+        tl.className = ''; void tl.offsetWidth;
+        const img = tl.querySelector('img'); img.src = s.t.logo;
+        const fly = tl.querySelector('.fly'), spin = tl.querySelector('.spin');
+        const nf = fly.cloneNode(true); fly.replaceWith(nf); // reinicia las animaciones
+        tl.classList.add(s.k === 'team' ? 'enter' : 'bg');
+      }
+      curTeam = s.t.id;
+    } else if (curTeam) { tl.classList.remove('enter', 'bg'); tl.classList.add('gone'); curTeam = null; }
+
+    /* diapositiva */
+    Array.from(fg.children).forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 480); });
+    const wrap = document.createElement('div'); wrap.innerHTML = slideHTML(s);
+    const el = wrap.firstElementChild; fg.appendChild(el);
+    if (s.k === 'player') { const ln = el.querySelector('.ln'); const fn = el.querySelector('.fn'); shrink(ln, 1180); if (fn) shrink(fn, 1180); }
+    if (s.k === 'coaches') el.querySelectorAll('.it > div').forEach(d => shrink(d, 700));
+    setBarFor(s);
+    curIdx = idx; curN = n;
+  }
+
+  /* ----- sincronización con el control ----- */
+  let black = false;
+  function apply(st) {
+    if (!st) return;
+    if (typeof st.idx === 'number' && (st.idx !== curIdx || st.n !== curN)) render(Math.max(0, Math.min(steps.length - 1, st.idx)), st.n);
+    if (!!st.black !== black) { black = !!st.black; $('black').classList.toggle('on', black); }
+  }
+  function readLS() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  let bc = null;
+  try { bc = new BroadcastChannel(CH); bc.onmessage = e => { if (e.data && e.data.type === 'state') apply(e.data); }; } catch (e) { /* sin BroadcastChannel: se usa localStorage */ }
+  setInterval(() => apply(readLS()), 300); // respaldo: si el canal falla, esto mantiene la sincronía
+  addEventListener('storage', e => { if (e.key === KEY) apply(readLS()); });
+
+  /* latido para que el control sepa que esta pantalla está viva */
+  if (!preview) {
+    const beat = () => { try { localStorage.setItem('hoopz-final-pub', String(Date.now())); } catch (e) {} if (bc) bc.postMessage({ type: 'hello' }); };
+    setInterval(beat, 1500); beat();
+  }
+
+  /* ----- pantalla completa / cursor ----- */
+  if (preview) { document.body.style.pointerEvents = 'none'; hint.remove(); }
+  else {
+    addEventListener('click', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); });
+    document.addEventListener('fullscreenchange', () => hint.classList.toggle('hide', !!document.fullscreenElement));
+    setTimeout(() => hint.classList.add('hide'), 12000);
+    let ct; addEventListener('mousemove', () => { document.body.classList.add('show-cursor'); clearTimeout(ct); ct = setTimeout(() => document.body.classList.remove('show-cursor'), 1800); });
+  }
+
+  /* arranca cuando las tipografías están listas (evita ver letra distinta un instante) */
+  Promise.race([document.fonts.load('100px "Bebas Neue"'), new Promise(r => setTimeout(r, 1500))]).then(() => {
+    const st = readLS() || { idx: 0, n: 0 };
+    apply(st);
+  });
+})();
+</script>
+</body>
+</html>

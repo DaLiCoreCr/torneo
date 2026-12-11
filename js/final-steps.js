@@ -1,0 +1,41 @@
+/* Guion de la presentación de finalistas: lo comparten la pantalla de control y la pantalla pública.
+   Todo es local (sin internet, sin Firebase): los datos vienen de js/final-datos.js */
+(function (w) {
+  const D = w.FINAL_DATA;
+  const steps = [];
+  D.cats.forEach(c => {
+    steps.push({ k: 'title', c });
+    steps.push({ k: 'vs', c }); // primero se presentan los dos equipos de la final
+    c.teams.forEach((t, ti) => {
+      steps.push({ k: 'team', c, t, ti });
+      /* capitanes de último (cada grupo conserva el orden del registro) */
+      const ps = t.players.filter(p => !p.cap).concat(t.players.filter(p => p.cap));
+      ps.forEach((p, pi) => steps.push({ k: 'player', c, t, p, pi, n: ps.length }));
+      steps.push({ k: 'coaches', c, t });
+    });
+  });
+  steps.push({ k: 'end' });
+
+  /* milisegundos que dura cada paso en modo automático (los jugadores usan el intervalo elegido) */
+  function duration(s, sec) {
+    switch (s.k) {
+      case 'title': return 7000;
+      case 'team': return 6200;
+      case 'player': return sec * 1000;
+      case 'coaches': return Math.max(8000, sec * 1600);
+      case 'vs': return 7000;
+      default: return 0;
+    }
+  }
+  function label(s) {
+    switch (s.k) {
+      case 'title': return 'Presentación · ' + s.c.name;
+      case 'team': return 'Equipo · ' + s.t.name;
+      case 'player': return s.p.name + (s.p.cap ? '  (C)' : '');
+      case 'coaches': return 'Coaches · ' + s.t.name;
+      case 'vs': return 'Frente a frente · ' + s.c.name;
+      default: return 'Cierre';
+    }
+  }
+  w.FinalShow = { data: D, steps, duration, label, KEY: 'hoopz-final-state', CH: 'hoopz-final' };
+})(window);
