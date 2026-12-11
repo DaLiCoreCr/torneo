@@ -12,6 +12,7 @@
       const ps = t.players.filter(p => !p.cap).concat(t.players.filter(p => p.cap));
       ps.forEach((p, pi) => steps.push({ k: 'player', c, t, p, pi, n: ps.length }));
       steps.push({ k: 'coaches', c, t });
+      steps.push({ k: 'roster', c, t, ps }); // plantilla completa, después de los coaches
     });
     steps.push({ k: 'end', c }); // cada categoría se presenta por aparte y termina con su propio cierre
   });
@@ -25,7 +26,8 @@
       case 'team': return 6200;
       case 'player': return sec * 1000;
       case 'coaches': return Math.max(8000, sec * 1600);
-      case 'vs': return 7000;
+      case 'roster': return 10000;
+      case 'vs': return 9000;
       default: return 0;
     }
   }
@@ -35,6 +37,7 @@
       case 'team': return 'Equipo · ' + s.t.name;
       case 'player': return s.p.name + (s.p.cap ? '  (C)' : '');
       case 'coaches': return 'Coaches · ' + s.t.name;
+      case 'roster': return 'Plantilla completa · ' + s.t.name;
       case 'vs': return 'Frente a frente · ' + s.c.name;
       default: return 'Cierre · ' + s.c.name;
     }

@@ -41,7 +41,18 @@ window.FINAL_DATA = {
       "Lucía Amen Valverde",
       "Luis Correa Fernández",
       "Dylan Quesada Rivera"
-     ]
+     ],
+     "rec": {
+      "w": 3,
+      "l": 0
+     },
+     "sf": {
+      "opp": "Team Woody",
+      "for": 49,
+      "against": 31,
+      "won": true,
+      "seed": 1
+     }
     },
     {
      "id": "tkdnxtu",
@@ -81,7 +92,18 @@ window.FINAL_DATA = {
       "Naomy Amen Obando",
       "James Wilfong Valverde",
       "Krisna Naranjo Chacón"
-     ]
+     ],
+     "rec": {
+      "w": 2,
+      "l": 1
+     },
+     "sf": {
+      "opp": "Team Olaf",
+      "for": 42,
+      "against": 32,
+      "won": true,
+      "seed": 2
+     }
     }
    ]
   },
@@ -130,7 +152,18 @@ window.FINAL_DATA = {
      ],
      "coaches": [
       "Daniel Hernández"
-     ]
+     ],
+     "rec": {
+      "w": 5,
+      "l": 0
+     },
+     "sf": {
+      "opp": "Team Donald",
+      "for": 65,
+      "against": 44,
+      "won": true,
+      "seed": 1
+     }
     },
     {
      "id": "thsxhos",
@@ -169,7 +202,18 @@ window.FINAL_DATA = {
      ],
      "coaches": [
       "Verónica Serrano"
-     ]
+     ],
+     "rec": {
+      "w": 3,
+      "l": 2
+     },
+     "sf": {
+      "opp": "Team Simba",
+      "for": 59,
+      "against": 57,
+      "won": true,
+      "seed": 2
+     }
     }
    ]
   }

@@ -201,6 +201,11 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
   /* reenvía el estado cada 3 s: si la pública se recarga o se abre tarde, se pone al día sola */
   setInterval(publish, 3000);
 
+  /* el equipo del control tampoco debe suspenderse durante la presentación */
+  let wl = null;
+  async function keepAwake() { try { if ('wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { wl = null; } }
+  keepAwake(); document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); }); addEventListener('click', keepAwake);
+
   ui(); publish(); schedule();
 })();
 </script>
