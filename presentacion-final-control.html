@@ -11,7 +11,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --bg: #0a0a0a; --card: #161616; --line: #2a2a2a; --gold: #c9a84c; --muted: #9a9a9a; --ok: #43a047; --bad: #e53935; }
 html, body { height: 100%; }
-body { background: var(--bg); color: #f5f5f5; font: 500 15px/1.4 Inter, 'Segoe UI', Arial, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; gap: 14px; padding: 14px; height: 100vh; }
+body { background: var(--bg); color: #f5f5f5; font: 500 15px/1.4 Inter, 'Segoe UI', Arial, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 44%); grid-template-rows: auto 1fr; gap: 14px; padding: 14px; height: 100vh; }
 .bebas { font-family: 'Bebas Neue', Impact, sans-serif; text-transform: uppercase; letter-spacing: .05em; font-weight: 400; }
 header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 header h1 { font-size: 34px; line-height: 1; } header h1 span { color: var(--gold); }
@@ -19,10 +19,9 @@ header h1 { font-size: 34px; line-height: 1; } header h1 span { color: var(--gol
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); } .dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 .left { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-#pv { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-#pv iframe { pointer-events: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
-.now { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.now .cur { font-size: 30px; line-height: 1.1; } .now .next { color: var(--muted); font-size: 14px; text-align: right; }
+.now { background: var(--card); border: 1px solid var(--gold); border-radius: 10px; padding: 16px 20px; }
+.now .lbl { color: var(--gold); font-size: 12px; letter-spacing: .25em; font-weight: 700; }
+.now .cur { font-size: 56px; line-height: 1.05; margin: 4px 0 6px; } .now .next { color: var(--muted); font-size: 16px; }
 .bar { height: 8px; background: #222; border-radius: 4px; overflow: hidden; } .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
 .btns { display: grid; grid-template-columns: 1fr 2.2fr; gap: 10px; }
 button { font: 700 15px Inter, sans-serif; color: #fff; background: #222; border: 1px solid #3a3a3a; border-radius: 8px; padding: 12px 14px; cursor: pointer; }
@@ -31,15 +30,24 @@ button.big { font-size: 28px; padding: 22px; background: var(--gold); color: #00
 button.nextcat { background: #e8e8e8 !important; font-size: 24px !important; }
 button.prev { font-size: 24px; font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .08em; }
 button.on { background: #1b3a1d; border-color: var(--ok); } button.warn.on { background: #4a1414; border-color: var(--bad); }
-.row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.row2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
 .card label { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--muted); font-size: 13px; } .card label b { color: var(--gold); font-size: 16px; }
 input[type=range] { width: 100%; accent-color: var(--gold); }
 .right { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: auto; min-height: 0; }
 .right h3 { position: sticky; top: 0; background: #1d1d1d; padding: 10px 14px; font-size: 20px; border-bottom: 1px solid var(--line); z-index: 2; }
 .grp { padding: 8px 14px 4px; font: 400 20px 'Bebas Neue', Impact, sans-serif; letter-spacing: .06em; color: var(--gold); text-transform: uppercase; border-top: 1px solid var(--line); }
-.st { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 7px 14px 7px 26px; font-weight: 500; font-size: 14px; color: #ddd; border-left: 4px solid transparent; }
-.st:hover { background: #222; } .st.act { background: #2a2312; border-left-color: var(--gold); color: #fff; font-weight: 700; } .st.done { color: #777; }
+.st { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 9px 14px 9px 26px; font-weight: 500; font-size: 16px; color: #ddd; border-left: 6px solid transparent; }
+.st:hover { background: #222; } .st.act { background: var(--gold); border-left-color: #fff; color: #000; font-weight: 700; font-size: 18px; } .st.act::before { content: '▶  '; } .st.done { color: #666; }
+/* cada botón con su color, para distinguirlos de un vistazo */
+#prev { background: #1d2f4d; border-color: #4f86d9; color: #cfe1ff; }
+#auto { background: #123a1c; border-color: #43a047; color: #c9f2cf; } #auto.on { background: #2e9b3f; border-color: #7be08a; color: #fff; }
+#blk { background: #3f1414; border-color: #e53935; color: #ffd0cd; } #blk.on { background: #c62828; border-color: #ff8a80; color: #fff; }
+#restart { background: #10304f; border-color: #1e88e5; color: #cde6ff; }
+#finish { background: #4a2d08; border-color: #fb8c00; color: #ffe2b8; }
+#resetAll { background: #2e1a4a; border-color: #ab47bc; color: #ecd0f5; }
+#openPub { background: #0c3a3d; border-color: #00acc1; color: #c4f3f8; }
+#prev:hover, #auto:hover, #blk:hover, #restart:hover, #finish:hover, #resetAll:hover, #openPub:hover { filter: brightness(1.25); }
 .keys { color: var(--muted); font-size: 12px; }
 @media (max-width: 1100px) { body { grid-template-columns: 1fr; height: auto; } }
 </style>
@@ -55,15 +63,13 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 </header>
 
 <div class="left">
-  <div id="pv"><iframe id="pvf" src="presentacion-final.html?preview=1" title="Vista previa"></iframe></div>
-  <div class="now"><div class="bebas cur" id="cur">—</div><div class="next" id="next"></div></div>
+  <div class="now"><div class="lbl">AHORA EN PANTALLA</div><div class="bebas cur" id="cur">—</div><div class="next" id="next"></div></div>
   <div class="bar"><i id="prog"></i></div>
   <div class="btns"><button class="prev" id="prev">◀ Anterior</button><button class="big" id="nextBtn">Siguiente ▶</button></div>
   <div class="row2">
     <button id="auto">Automático: NO</button>
     <button id="blk" class="warn">Pantalla en negro</button>
     <button id="restart">Volver al inicio</button>
-    <button id="fs">Probar en pantalla completa</button>
   </div>
   <div class="row2" style="grid-template-columns:1fr 1fr">
     <button id="finish" title="Si hubo atrasos o es una prueba: salta al cierre de esta categoría para poder iniciar la siguiente">Marcar esta presentación como terminada</button>
@@ -165,7 +171,6 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
     auto = false; saveCfg(); black = true; ri = 0; buildList(); go(R().from, true); // go() publica el estado ya con la pantalla en negro
   };
   $('iv').oninput = e => { interval = +e.target.value; saveCfg(); ui(); if (auto && steps[idx].k === 'player') schedule(); };
-  $('fs').onclick = () => { const f = $('pvf'); (f.requestFullscreen || f.webkitRequestFullscreen).call(f); };
   $('openPub').onclick = () => { const w = window.open('presentacion-final.html', 'hoopz-final-public', 'width=1280,height=720'); if (w) w.focus(); };
   /* los botones no deben quedarse con el foco: si no, la barra espaciadora los vuelve a pulsar */
   document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.classList.contains('st')) b.blur(); });
@@ -186,9 +191,6 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
     else if (e.key === 'b' || e.key === 'B') $('blk').click();
   });
 
-  /* vista previa escalada al ancho disponible */
-  function scalePv() { const w = $('pv').clientWidth; $('pvf').style.transform = 'scale(' + (w / 1920) + ')'; }
-  addEventListener('resize', scalePv); scalePv(); new ResizeObserver(scalePv).observe($('pv'));
 
   /* ¿está viva la pantalla pública? (latido que manda cada 1.5 s) */
   let lastBeat = 0;
