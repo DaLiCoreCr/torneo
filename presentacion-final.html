@@ -294,6 +294,15 @@ body.show-cursor { cursor: default; }
     setInterval(beat, 1500); beat();
   }
 
+  /* teclado también aquí: si esta ventana tiene el foco, las teclas se mandan al control */
+  addEventListener('keydown', e => {
+    const m = { ' ': 'next', ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', a: 'auto', A: 'auto', b: 'black', B: 'black' }[e.key];
+    if (!m) return; e.preventDefault();
+    const c = { type: 'cmd', cmd: m, id: Date.now() + '-' + Math.random() };
+    try { localStorage.setItem('hoopz-final-cmd', JSON.stringify(c)); } catch (x) {}
+    if (bc) bc.postMessage(c);
+  });
+
   /* ----- pantalla completa / cursor ----- */
   if (preview) { document.body.style.pointerEvents = 'none'; hint.remove(); }
   else {
