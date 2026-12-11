@@ -13,8 +13,10 @@
       ps.forEach((p, pi) => steps.push({ k: 'player', c, t, p, pi, n: ps.length }));
       steps.push({ k: 'coaches', c, t });
     });
+    steps.push({ k: 'end', c }); // cada categoría se presenta por aparte y termina con su propio cierre
   });
-  steps.push({ k: 'end' });
+  /* rangos: la presentación de cada categoría es independiente (horarios distintos) */
+  const ranges = D.cats.map(c => { const ix = steps.map((s, i) => (s.c === c ? i : -1)).filter(i => i >= 0); return { c, from: ix[0], to: ix[ix.length - 1] }; });
 
   /* milisegundos que dura cada paso en modo automático (los jugadores usan el intervalo elegido) */
   function duration(s, sec) {
@@ -34,8 +36,8 @@
       case 'player': return s.p.name + (s.p.cap ? '  (C)' : '');
       case 'coaches': return 'Coaches · ' + s.t.name;
       case 'vs': return 'Frente a frente · ' + s.c.name;
-      default: return 'Cierre';
+      default: return 'Cierre · ' + s.c.name;
     }
   }
-  w.FinalShow = { data: D, steps, duration, label, KEY: 'hoopz-final-state', CH: 'hoopz-final' };
+  w.FinalShow = { data: D, steps, ranges, duration, label, KEY: 'hoopz-final-state', CH: 'hoopz-final' };
 })(window);

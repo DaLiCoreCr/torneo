@@ -15,6 +15,7 @@ body { background: var(--bg); color: #f5f5f5; font: 500 15px/1.4 Inter, 'Segoe U
 .bebas { font-family: 'Bebas Neue', Impact, sans-serif; text-transform: uppercase; letter-spacing: .05em; font-weight: 400; }
 header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 header h1 { font-size: 34px; line-height: 1; } header h1 span { color: var(--gold); }
+#catSel { font: 500 13px Inter, sans-serif; color: #ccc; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); } .dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 .left { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
@@ -27,6 +28,7 @@ header h1 { font-size: 34px; line-height: 1; } header h1 span { color: var(--gol
 button { font: 700 15px Inter, sans-serif; color: #fff; background: #222; border: 1px solid #3a3a3a; border-radius: 8px; padding: 12px 14px; cursor: pointer; }
 button:hover { border-color: var(--gold); } button:active { transform: scale(.98); }
 button.big { font-size: 28px; padding: 22px; background: var(--gold); color: #000; border-color: var(--gold); font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .08em; }
+button.nextcat { background: #e8e8e8 !important; font-size: 24px !important; }
 button.prev { font-size: 24px; font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .08em; }
 button.on { background: #1b3a1d; border-color: var(--ok); } button.warn.on { background: #4a1414; border-color: var(--bad); }
 .row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -45,6 +47,7 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 <body>
 <header>
   <h1 class="bebas">Presentación de <span>finalistas</span> · Control</h1>
+  <div class="pill" style="margin-left:auto">Presentación: <b id="catNow" style="color:var(--gold)"></b> <select id="catSel" title="Solo para repetir o corregir"></select></div>
   <div style="display:flex;gap:10px;align-items:center">
     <span class="pill"><span class="dot" id="dot"></span><span id="dotTxt">Pantalla pública: sin conectar</span></span>
     <button id="openPub">Abrir pantalla pública</button>
@@ -62,6 +65,10 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
     <button id="restart">Volver al inicio</button>
     <button id="fs">Probar en pantalla completa</button>
   </div>
+  <div class="row2" style="grid-template-columns:1fr 1fr">
+    <button id="finish" title="Si hubo atrasos o es una prueba: salta al cierre de esta categoría para poder iniciar la siguiente">Marcar esta presentación como terminada</button>
+    <button id="resetAll" title="Solo afecta esta presentación (no toca el torneo, ni la app, ni los datos)">Dejar la presentación lista para empezar de nuevo</button>
+  </div>
   <div class="card"><label><span>Segundos entre jugadores (aplausos)</span><b id="ivv">5 s</b></label><input type="range" id="iv" min="3" max="15" step="1" value="5"></div>
   <div class="keys">Atajos: <b>Espacio</b> o <b>→</b> siguiente · <b>←</b> anterior · <b>A</b> automático · <b>B</b> negro</div>
 </div>
@@ -72,7 +79,7 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 <script src="js/final-steps.js"></script>
 <script>
 (function () {
-  const { steps, duration, label, KEY, CH } = FinalShow;
+  const { steps, ranges, duration, label, KEY, CH } = FinalShow;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CFG = 'hoopz-final-cfg';
@@ -81,7 +88,11 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const cfg = (() => { try { return JSON.parse(localStorage.getItem(CFG)) || {}; } catch (e) { return {}; } })();
   let idx = Math.min(steps.length - 1, Math.max(0, saved.idx | 0)), n = saved.n | 0, black = !!saved.black;
-  if (idx >= steps.length - 1) { idx = 0; n++; } // si la vez anterior terminó, se empieza desde el inicio
+  const rangeOf = i => ranges.findIndex(r => i >= r.from && i <= r.to);
+  let ri = Math.max(0, rangeOf(idx));
+  /* si la categoría anterior ya terminó, se pasa al inicio de la siguiente (la última vuelve a la primera) */
+  if (idx >= ranges[ri].to) { ri = (ri + 1) % ranges.length; idx = ranges[ri].from; n++; }
+  const R = () => ranges[ri];
   let auto = !!cfg.auto, interval = cfg.interval || 5;
   let timer = null, tStart = 0, tDur = 0;
   let bc = null; try { bc = new BroadcastChannel(CH); } catch (e) {}
@@ -94,36 +105,48 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
   function saveCfg() { try { localStorage.setItem(CFG, JSON.stringify({ auto, interval })); } catch (e) {} }
 
   function go(i, force) {
-    const j = Math.max(0, Math.min(steps.length - 1, i));
+    const j = Math.max(R().from, Math.min(R().to, i));
     if (j === idx && !force) return;
     idx = j; n++; publish(); ui(); schedule();
   }
   function schedule() {
     clearTimeout(timer); tDur = 0;
     const s = steps[idx];
-    if (!auto || black || idx >= steps.length - 1) return;
+    if (!auto || black || idx >= R().to) return;
     tDur = duration(s, interval); tStart = Date.now();
     timer = setTimeout(() => go(idx + 1), tDur);
   }
 
   /* ----- interfaz ----- */
   const list = $('list');
-  list.innerHTML = steps.map((s, i) => {
-    let g = '';
-    if (s.k === 'title') g = `<div class="grp">Categoría ${esc(s.c.name)}</div>`;
-    return g + `<button class="st" data-i="${i}">${esc(label(s))}</button>`;
-  }).join('');
+  function buildList() {
+    list.innerHTML = `<div class="grp">Categoría ${esc(R().c.name)}</div>` + steps.map((s, i) => (i >= R().from && i <= R().to ? `<button class="st" data-i="${i}">${esc(label(s))}</button>` : '')).join('');
+    $('catNow').textContent = R().c.name + ' (' + (ri + 1) + ' de ' + ranges.length + ')';
+    $('catSel').innerHTML = ranges.map((r, k) => `<option value="${k}"${k === ri ? ' selected' : ''}>${esc(r.c.name)}</option>`).join('');
+  }
+  buildList();
+  /* cambiar de categoría: salta al inicio de esa presentación (pide confirmar si hay una en curso) */
+  /* normalmente no hace falta tocar esto: al terminar una categoría el botón grande ofrece la siguiente */
+  $('catSel').addEventListener('change', e => {
+    const k = +e.target.value; if (k === ri) return;
+    const midway = idx > R().from && idx < R().to;
+    if (midway && !confirm('La presentación de ' + R().c.name + ' está a medias. ¿Cambiar a ' + ranges[k].c.name + '?')) { e.target.value = ri; return; }
+    ri = k; auto = false; saveCfg(); buildList(); go(R().from, true); e.target.blur();
+  });
+  function nextPresentation() { ri = (ri + 1) % ranges.length; auto = false; saveCfg(); buildList(); go(R().from, true); }
   list.addEventListener('click', e => { const b = e.target.closest('.st'); if (b) go(+b.dataset.i, true); });
 
   function ui() {
     $('cur').textContent = label(steps[idx]);
-    $('next').textContent = idx < steps.length - 1 ? 'Sigue: ' + label(steps[idx + 1]) : 'Último paso';
-    list.querySelectorAll('.st').forEach((b, i) => { b.classList.toggle('act', i === idx); b.classList.toggle('done', i < idx); });
+    $('next').textContent = idx < R().to ? 'Sigue: ' + label(steps[idx + 1]) : 'Último paso';
+    list.querySelectorAll('.st').forEach(b => { const i = +b.dataset.i; b.classList.toggle('act', i === idx); b.classList.toggle('done', i < idx); });
     const a = list.querySelector('.act'); if (a) a.scrollIntoView({ block: 'center', behavior: 'smooth' });
     $('auto').textContent = 'Automático: ' + (auto ? 'SÍ (pausar)' : 'NO'); $('auto').classList.toggle('on', auto);
     $('blk').classList.toggle('on', black); $('blk').textContent = black ? 'Quitar negro' : 'Pantalla en negro';
-    $('nextBtn').disabled = idx >= steps.length - 1;
-    if (idx >= steps.length - 1) $('next').textContent = 'Presentación terminada · usa «Volver al inicio» para repetirla';
+    const fin = idx >= R().to, nx = ranges[(ri + 1) % ranges.length].c.name;
+    $('nextBtn').textContent = fin ? 'Iniciar presentación ' + nx + ' ▶' : 'Siguiente ▶';
+    $('nextBtn').classList.toggle('nextcat', fin); $('finish').disabled = fin;
+    if (fin) $('next').textContent = 'Presentación ' + R().c.name + ' terminada · la pantalla se queda en el cierre hasta que inicies la siguiente';
     $('iv').value = interval; $('ivv').textContent = interval + ' s';
   }
   setInterval(() => {
@@ -131,11 +154,16 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
     if (auto && tDur) el.style.width = Math.min(100, (Date.now() - tStart) / tDur * 100) + '%'; else el.style.width = '0';
   }, 100);
 
-  $('nextBtn').onclick = () => go(idx + 1);
+  $('nextBtn').onclick = () => { if (idx >= R().to) nextPresentation(); else go(idx + 1); };
   $('prev').onclick = () => go(idx - 1);
   $('auto').onclick = () => { auto = !auto; saveCfg(); ui(); schedule(); };
   $('blk').onclick = () => { black = !black; publish(); ui(); schedule(); };
-  $('restart').onclick = () => { if (confirm('¿Volver al inicio de la presentación?')) go(0, true); };
+  $('restart').onclick = () => { if (confirm('¿Volver al inicio de la presentación de ' + R().c.name + '?')) go(R().from, true); };
+  $('finish').onclick = () => { if (idx >= R().to) return; if (confirm('¿Marcar la presentación de ' + R().c.name + ' como terminada? La pantalla pública pasará al cierre.')) go(R().to, true); };
+  $('resetAll').onclick = () => {
+    if (!confirm('Esto NO toca el torneo ni la app: solo devuelve esta presentación al inicio (' + ranges[0].c.name + ') y pone la pantalla pública en negro hasta que la muestres. ¿Continuar?')) return;
+    auto = false; saveCfg(); black = true; ri = 0; buildList(); go(R().from, true); // go() publica el estado ya con la pantalla en negro
+  };
   $('iv').oninput = e => { interval = +e.target.value; saveCfg(); ui(); if (auto && steps[idx].k === 'player') schedule(); };
   $('fs').onclick = () => { const f = $('pvf'); (f.requestFullscreen || f.webkitRequestFullscreen).call(f); };
   $('openPub').onclick = () => { const w = window.open('presentacion-final.html', 'hoopz-final-public', 'width=1280,height=720'); if (w) w.focus(); };
